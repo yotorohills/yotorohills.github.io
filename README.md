@@ -2,7 +2,7 @@
 
 Website resmi Yotoro Hills, destinasi wisata alam Bukit Yotoro di Kampung Kwadeware, Distrik Waibu, Kabupaten Jayapura, Papua.
 
-🌐 https://yotorohills.github.io
+🌐 https://yotorohills.id
 
 ## Fitur Utama
 
@@ -34,7 +34,7 @@ Website resmi Yotoro Hills, destinasi wisata alam Bukit Yotoro di Kampung Kwadew
 | Aspek | Detail |
 |---|---|
 | Jenis | Website statis multi-halaman (HTML) |
-| Hosting | GitHub Pages |
+| Hosting | Server nginx + PHP di belakang Cloudflare (yotorohills.id), diperbarui lewat `git pull` |
 | Styling | Tailwind CSS 3.4 (sudah di-compile ke `assets/css/app.css`) |
 | Interaksi | Alpine.js 3.14 (CDN) |
 | Ikon & font | Font Awesome 6.6, Google Fonts (Playfair Display, Inter) |
@@ -102,10 +102,14 @@ Pastikan folder `data/` bisa ditulis oleh user PHP, misalnya `chown www-data:www
 Bagian dari POKDARWIS Kampung Adat Kwadeware, Distrik Waibu. Dikembangkan oleh [Nokensoft](https://nokensoft.com).
 
 
-## Git Commands 
+## Git Commands
 
-```
+```bash
 git add .
-git commit -m "feature: visitor counter"
+git commit -m "feature: api optimize"
 git push origin main
 ```
+
+Awalan pesan commit: `feature:` (fitur baru), `fix:` (perbaikan), `update:` (konten/gambar), `docs:` (dokumentasi).
+
+Setelah push, jalankan `git pull` di server production. Jika `assets/css/app.css` atau `assets/js/main.js` ikut berubah, naikkan dulu nomor `?v=` di semua file HTML sebelum commit.

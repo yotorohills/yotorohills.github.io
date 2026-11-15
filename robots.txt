@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yotorohills.github.io/sitemap.xml
+Sitemap: https://yotorohills.id/sitemap.xml
