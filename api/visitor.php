@@ -5,9 +5,13 @@
  * POST /api/visitor.php -> catat kunjungan (1x per IP per hari), lalu kembalikan statistik
  * GET  /api/visitor.php -> hanya kembalikan statistik
  *
- * Data disimpan di data/visitors.json (di luar git, lihat .gitignore), jadi
- * git push / git pull di server production tidak menimpa atau menghapusnya.
- * Lokasi file bisa dipindah lewat environment variable YOTORO_COUNTER_FILE.
+ * Penyimpanan (keduanya di luar git, lihat .gitignore, jadi git push / git pull
+ * di server production tidak menimpa atau menghapusnya):
+ *   data/visitors.json         -> jumlah pengunjung unik per hari (aman dibaca publik)
+ *   data/visitors-private.php  -> salt rahasia + hash IP hari ini. Berekstensi .php dan
+ *                                 diawali "exit", jadi jika dibuka dari browser isinya
+ *                                 tidak pernah tampil.
+ * Lokasi file publik bisa dipindah lewat environment variable YOTORO_COUNTER_FILE.
  *
  * Privasi: IP tidak disimpan mentah. Yang disimpan hanya hash (IP + tanggal + salt
  * rahasia), dan daftar hash dibuang setiap ganti hari.
@@ -19,12 +23,21 @@ header('X-Robots-Tag: noindex');
 
 date_default_timezone_set('Asia/Jayapura'); // WIT
 
-$dataFile = getenv('YOTORO_COUNTER_FILE') ?: dirname(__DIR__) . '/data/visitors.json';
+$publicFile = getenv('YOTORO_COUNTER_FILE') ?: dirname(__DIR__) . '/data/visitors.json';
+$privateFile = dirname($publicFile) . '/visitors-private.php';
+const PRIVATE_GUARD = "<?php http_response_code(404); exit; ?>\n";
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method !== 'GET' && $method !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'method not allowed']);
+    exit;
+}
+
+function fail(): void
+{
+    http_response_code(500);
+    echo json_encode(['error' => 'storage unavailable']);
     exit;
 }
 
@@ -59,62 +72,89 @@ function is_bot(): bool
     return false;
 }
 
-$dir = dirname($dataFile);
-if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
-    http_response_code(500);
-    echo json_encode(['error' => 'storage unavailable']);
-    exit;
+/** Tulis ulang isi file yang sudah dibuka & dikunci. */
+function rewrite($fh, string $content): void
+{
+    ftruncate($fh, 0);
+    rewind($fh);
+    fwrite($fh, $content);
+    fflush($fh);
 }
 
-$fh = @fopen($dataFile, 'c+');
-if ($fh === false) {
-    http_response_code(500);
-    echo json_encode(['error' => 'storage unavailable']);
-    exit;
+$dir = dirname($publicFile);
+if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
+    fail();
+}
+
+$pub = @fopen($publicFile, 'c+');
+$priv = @fopen($privateFile, 'c+');
+if ($pub === false || $priv === false) {
+    fail();
 }
 
 // Kunci eksklusif agar kunjungan bersamaan tidak saling menimpa data
-flock($fh, LOCK_EX);
-$raw = stream_get_contents($fh);
-$data = json_decode($raw ?: '', true);
-if (!is_array($data)) {
-    $data = [];
-}
-$data += [
-    'salt'  => bin2hex(random_bytes(16)),
-    'days'  => [],                            // "YYYY-MM-DD" => jumlah pengunjung unik hari itu
-    'today' => ['date' => '', 'seen' => []],  // hash IP yang sudah tercatat hari ini
-];
+flock($pub, LOCK_EX);
 
-$today = date('Y-m-d');
-if ($data['today']['date'] !== $today) {
-    $data['today'] = ['date' => $today, 'seen' => []];
+$public = json_decode(stream_get_contents($pub) ?: '', true);
+if (!is_array($public)) {
+    $public = [];
+}
+$privRaw = stream_get_contents($priv) ?: '';
+if (strpos($privRaw, PRIVATE_GUARD) === 0) {
+    $privRaw = substr($privRaw, strlen(PRIVATE_GUARD));
+}
+$private = json_decode($privRaw, true);
+if (!is_array($private)) {
+    $private = [];
 }
 
-$counted = false;
-if ($method === 'POST' && !is_bot()) {
-    $hash = substr(hash('sha256', visitor_ip() . '|' . $today . '|' . $data['salt']), 0, 24);
-    if (!in_array($hash, $data['today']['seen'], true)) {
-        $data['today']['seen'][] = $hash;
-        $data['days'][$today] = ($data['days'][$today] ?? 0) + 1;
-        $counted = true;
+// Migrasi format lama: salt & hash dulu tersimpan di visitors.json (terbaca publik)
+$dirty = false;
+foreach (['salt', 'today'] as $key) {
+    if (isset($public[$key])) {
+        if (!isset($private[$key])) {
+            $private[$key] = $public[$key];
+        }
+        unset($public[$key]);
+        $dirty = true;
     }
 }
 
-if ($counted || $raw === '' || $raw === false) {
-    ksort($data['days']);
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-    fflush($fh);
+$public += ['days' => []];  // "YYYY-MM-DD" => jumlah pengunjung unik hari itu
+$private += ['salt' => '', 'today' => ['date' => '', 'seen' => []]];
+if ($private['salt'] === '') {
+    $private['salt'] = bin2hex(random_bytes(16));
+    $dirty = true;
 }
-flock($fh, LOCK_UN);
-fclose($fh);
+
+$today = date('Y-m-d');
+if ($private['today']['date'] !== $today) {
+    $private['today'] = ['date' => $today, 'seen' => []];
+    $dirty = true;
+}
+
+if ($method === 'POST' && !is_bot()) {
+    $hash = substr(hash('sha256', visitor_ip() . '|' . $today . '|' . $private['salt']), 0, 24);
+    if (!in_array($hash, $private['today']['seen'], true)) {
+        $private['today']['seen'][] = $hash;
+        $public['days'][$today] = ($public['days'][$today] ?? 0) + 1;
+        $dirty = true;
+    }
+}
+
+if ($dirty) {
+    ksort($public['days']);
+    rewrite($priv, PRIVATE_GUARD . json_encode($private));
+    rewrite($pub, json_encode($public, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+flock($pub, LOCK_UN);
+fclose($priv);
+fclose($pub);
 
 $month = substr($today, 0, 7);
 $year = substr($today, 0, 4);
 $stats = ['today' => 0, 'month' => 0, 'year' => 0];
-foreach ($data['days'] as $day => $count) {
+foreach ($public['days'] as $day => $count) {
     if ($day === $today) {
         $stats['today'] += $count;
     }

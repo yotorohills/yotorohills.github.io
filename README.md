@@ -82,11 +82,13 @@ Jika menambah halaman baru, daftarkan juga di `sitemap.xml`.
 Footer menampilkan jumlah pengunjung **hari ini | bulan ini | tahun ini** (zona waktu WIT).
 
 - Endpoint: `api/visitor.php` (butuh PHP 7.4+ di server). Setiap halaman memanggilnya sekali saat dibuka.
-- Data: `data/visitors.json`, dibuat otomatis oleh server. File ini ada di `.gitignore`, jadi `git push` / `git pull` tidak menimpa atau menghapusnya. Jangan jalankan `git clean -x` di server, karena perintah itu menghapus file yang di-ignore.
+- Data dibuat otomatis oleh server dan ada di `.gitignore`, jadi `git push` / `git pull` tidak menimpa atau menghapusnya. Jangan jalankan `git clean -x` di server, karena perintah itu menghapus file yang di-ignore.
+  - `data/visitors.json`: jumlah pengunjung per hari (aman dibaca publik).
+  - `data/visitors-private.php`: salt rahasia dan hash IP hari ini. Berekstensi `.php` dan diawali `exit`, jadi isinya tidak pernah tampil di browser.
 - Satu IP dihitung satu kali per hari. IP tidak disimpan mentah, hanya hash-nya, dan daftar hash dibuang tiap ganti hari. Bot/crawler tidak dihitung.
 - Di server tanpa PHP (misalnya GitHub Pages) atau saat dibuka lokal, counter otomatis disembunyikan.
 
-Setup sekali di server production (nginx):
+Setup opsional di server production (nginx), sebagai lapisan pengaman tambahan:
 
 ```nginx
 # Blokir akses langsung ke file data
