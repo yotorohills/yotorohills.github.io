@@ -73,6 +73,8 @@ Setelah menambah atau mengubah kelas Tailwind di HTML, atau mengedit `assets/css
 npx tailwindcss@3.4.17 -i assets/css/input.css -o assets/css/app.css --minify
 ```
 
+**Penting (cache Cloudflare):** `yotorohills.id` berada di belakang Cloudflare yang menyimpan cache CSS/JS dalam waktu sangat lama. Setiap kali `assets/css/app.css` atau `assets/js/main.js` berubah, naikkan nomor versi di semua file HTML, misalnya `app.css?v=20261116` → `app.css?v=20261120`. Tanpa ini, pengunjung tetap mendapat CSS lama dan tampilan bisa rusak.
+
 Jika menambah halaman baru, daftarkan juga di `sitemap.xml`.
 
 ---
