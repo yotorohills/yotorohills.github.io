@@ -77,6 +77,24 @@ npx tailwindcss@3.4.17 -i assets/css/input.css -o assets/css/app.css --minify
 
 Jika menambah halaman baru, daftarkan juga di `sitemap.xml`.
 
+## Visitor Counter
+
+Footer menampilkan jumlah pengunjung **hari ini | bulan ini | tahun ini** (zona waktu WIT).
+
+- Endpoint: `api/visitor.php` (butuh PHP 7.4+ di server). Setiap halaman memanggilnya sekali saat dibuka.
+- Data: `data/visitors.json`, dibuat otomatis oleh server. File ini ada di `.gitignore`, jadi `git push` / `git pull` tidak menimpa atau menghapusnya. Jangan jalankan `git clean -x` di server, karena perintah itu menghapus file yang di-ignore.
+- Satu IP dihitung satu kali per hari. IP tidak disimpan mentah, hanya hash-nya, dan daftar hash dibuang tiap ganti hari. Bot/crawler tidak dihitung.
+- Di server tanpa PHP (misalnya GitHub Pages) atau saat dibuka lokal, counter otomatis disembunyikan.
+
+Setup sekali di server production (nginx):
+
+```nginx
+# Blokir akses langsung ke file data
+location ^~ /data/ { deny all; }
+```
+
+Pastikan folder `data/` bisa ditulis oleh user PHP, misalnya `chown www-data:www-data data && chmod 775 data`. Lokasi file bisa dipindah ke luar folder web dengan environment variable `YOTORO_COUNTER_FILE`.
+
 ---
 
 Bagian dari POKDARWIS Kampung Adat Kwadeware, Distrik Waibu. Dikembangkan oleh [Nokensoft](https://nokensoft.com).

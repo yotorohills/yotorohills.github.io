@@ -18,13 +18,19 @@
     <meta property="og:title" content="Yotoro Hills - Camping, Trekking &amp; Tour Danau Sentani">
     <meta property="og:description" content="Yotoro Hills: wisata alam Bukit Yotoro di Kampung Kwadeware, Waibu, Kabupaten Jayapura. Camping, trekking, dan tour perahu motor dengan panorama Danau Sentani.">
     <meta property="og:url" content="https://yotorohills.github.io/">
-    <meta property="og:image" content="https://yotorohills.github.io/images/gallery/slider1.jpg">
+    <meta property="og:image" content="https://yotorohills.github.io/images/og/beranda.jpg">
+    <meta property="og:image:secure_url" content="https://yotorohills.github.io/images/og/beranda.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yotoro Hills - wisata camping, trekking dan tour di Bukit Yotoro, Danau Sentani">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Yotoro Hills - Camping, Trekking &amp; Tour Danau Sentani">
     <meta name="twitter:description" content="Yotoro Hills: wisata alam Bukit Yotoro di Kampung Kwadeware, Waibu, Kabupaten Jayapura. Camping, trekking, dan tour perahu motor dengan panorama Danau Sentani.">
-    <meta name="twitter:image" content="https://yotorohills.github.io/images/gallery/slider1.jpg">
+    <meta name="twitter:image" content="https://yotorohills.github.io/images/og/beranda.jpg">
+    <meta name="twitter:image:alt" content="Yotoro Hills - wisata camping, trekking dan tour di Bukit Yotoro, Danau Sentani">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="images/logo-yotoro-hills-128.png">
@@ -33,7 +39,7 @@
     <link rel="preload" as="image" href="images/gallery/slider1.jpg">
 
     <!-- Styles (Tailwind ter-compile, lihat tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/css/app.css?v=20261116">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261116b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap">
@@ -69,6 +75,29 @@
             "https://www.instagram.com/yotorohills",
             "https://www.facebook.com/yotorohills"
           ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://yotorohills.github.io/#webpage",
+          "url": "https://yotorohills.github.io/",
+          "name": "Yotoro Hills - Camping, Trekking & Tour Danau Sentani",
+          "description": "Yotoro Hills: wisata alam Bukit Yotoro di Kampung Kwadeware, Waibu, Kabupaten Jayapura. Camping, trekking, dan tour perahu motor dengan panorama Danau Sentani.",
+          "inLanguage": "id-ID",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Yotoro Hills",
+            "url": "https://yotorohills.github.io/"
+          },
+          "about": {
+            "@id": "https://yotorohills.github.io/#yotoro-hills"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://yotorohills.github.io/images/og/beranda.jpg",
+            "width": 1200,
+            "height": 630,
+            "caption": "Yotoro Hills - wisata camping, trekking dan tour di Bukit Yotoro, Danau Sentani"
+          }
         }
       ]
     }
@@ -173,9 +202,17 @@
                 </div>
             </div>
 
-            <p class="absolute bottom-4 inset-x-0 z-10 text-center text-xs text-white/70 px-6">
+            <div class="absolute bottom-4 inset-x-0 z-10 text-center text-xs text-white/70 px-6 space-y-1.5">
+            <p id="visitor-counter" hidden class="inline-flex flex-wrap items-center justify-center gap-x-3">
+                <span><i class="fa-solid fa-chart-simple text-amber-400 mr-1" aria-hidden="true"></i>Pengunjung</span>
+                <span>Hari ini <b data-vc="today" class="text-white">-</b></span><span aria-hidden="true">|</span>
+                <span>Bulan ini <b data-vc="month" class="text-white">-</b></span><span aria-hidden="true">|</span>
+                <span>Tahun ini <b data-vc="year" class="text-white">-</b></span>
+            </p>
+            <p>
                 Kampung Kwadeware, Waibu, Kab. Jayapura &mdash; Papua &middot; <span class="inline-flex items-center gap-1.5 align-middle">Powered by <a href="https://nokensoft.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:underline"><img src="images/logo-nokensoft-mark.png" alt="Logo Nokensoft" width="19" height="20" class="h-4 w-auto rounded-[5px]">Nokensoft.com</a></span>
             </p>
+            </div>
         </section>
     </main>
 
@@ -194,6 +231,6 @@
         </button>
     </div>
 
-    <script src="assets/js/main.js?v=20261116"></script>
+    <script src="assets/js/main.js?v=20261116b"></script>
 </body>
 </html>

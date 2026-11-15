@@ -88,6 +88,23 @@ function copyToClipboard(text) {
     }
 })();
 
+/* ===== VISITOR COUNTER (footer): catat kunjungan & tampilkan statistik ===== */
+(function initVisitorCounter() {
+    var box = document.getElementById('visitor-counter');
+    if (!box || !window.fetch || location.protocol === 'file:') return;
+
+    fetch('api/visitor.php', { method: 'POST', cache: 'no-store', credentials: 'omit' })
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(); })
+        .then(function (data) {
+            if (typeof data.today !== 'number') return;
+            box.querySelectorAll('[data-vc]').forEach(function (el) {
+                el.textContent = Number(data[el.getAttribute('data-vc')] || 0).toLocaleString('id-ID');
+            });
+            box.hidden = false;
+        })
+        .catch(function () { /* server tanpa PHP (mis. GitHub Pages): counter tetap tersembunyi */ });
+})();
+
 /* ===== TOMBOL BACK TO TOP ===== */
 function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -1,0 +1,3 @@
+# Data penghitung pengunjung: hanya ada di server, tidak pernah di-commit
+# (git pull di production tidak akan menimpa atau menghapusnya)
+data/*.json

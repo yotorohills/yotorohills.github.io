@@ -150,3 +150,8 @@ body {
         bottom: 1.5rem;
     }
 }
+
+/* Visitor counter disembunyikan sampai data dari server tersedia */
+#visitor-counter[hidden] {
+    display: none !important;
+}
