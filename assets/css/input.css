@@ -155,3 +155,128 @@ body {
 #visitor-counter[hidden] {
     display: none !important;
 }
+
+/* ===== GELEMBUNG CHAT WHATSAPP (animasi ketik) ===== */
+.wa-chat {
+    position: fixed;
+    z-index: 89;
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    max-width: 330px;
+    margin: 0 auto;
+    display: flex;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px -6px rgb(2 44 34 / 0.35);
+    border: 1px solid #e7e5e4;
+    animation: wa-chat-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.wa-chat[hidden] { display: none; }
+/* Ekor gelembung menunjuk ke tombol WA di tengah bottom bar */
+.wa-chat::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    background: #fff;
+    border-right: 1px solid #e7e5e4;
+    border-bottom: 1px solid #e7e5e4;
+    transform: rotate(45deg);
+}
+.wa-chat-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 34px 12px 12px;
+    flex: 1;
+    min-width: 0;
+    color: #292524;
+}
+.wa-chat-avatar { position: relative; flex: none; }
+.wa-chat-avatar img { width: 40px; height: 40px; border-radius: 50%; display: block; }
+.wa-chat-avatar::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #fff;
+}
+.wa-chat-content { display: flex; flex-direction: column; min-width: 0; }
+.wa-chat-name { font-size: 13px; font-weight: 700; color: #064e3b; }
+.wa-chat-online { font-size: 11px; font-weight: 500; color: #16a34a; margin-left: 4px; }
+.wa-chat-text { font-size: 14px; line-height: 1.4; margin-top: 2px; min-height: 2.8em; }
+.wa-chat-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 1px;
+    vertical-align: -2px;
+    background: #16a34a;
+    animation: wa-caret 0.9s steps(1) infinite;
+}
+.wa-chat-dots { display: none; gap: 4px; padding: 6px 0; }
+.wa-chat.is-typing .wa-chat-dots { display: inline-flex; }
+.wa-chat.is-typing .wa-chat-caret { display: none; }
+.wa-chat-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a8a29e;
+    animation: wa-dot 1.2s infinite ease-in-out;
+}
+.wa-chat-dots i:nth-child(2) { animation-delay: 0.15s; }
+.wa-chat-dots i:nth-child(3) { animation-delay: 0.3s; }
+.wa-chat-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+    color: #a8a29e;
+}
+.wa-chat-close:hover { background: #f5f5f4; color: #292524; }
+
+@keyframes wa-chat-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wa-caret { 50% { opacity: 0; } }
+@keyframes wa-dot {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Desktop: gelembung di kiri tombol WA mengambang, ekor menunjuk ke kanan */
+@media (min-width: 1024px) {
+    .wa-chat {
+        left: auto;
+        right: calc(1.5rem + 56px + 14px);
+        bottom: 1.5rem;
+        width: 330px;
+        margin: 0;
+    }
+    .wa-chat::after {
+        left: auto;
+        right: -7px;
+        bottom: 20px;
+        margin-left: 0;
+        border-right: 1px solid #e7e5e4;
+        border-bottom: none;
+        border-top: 1px solid #e7e5e4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wa-chat, .wa-chat-caret, .wa-chat-dots i { animation: none; }
+}

@@ -105,6 +105,69 @@ function copyToClipboard(text) {
         .catch(function () { /* server tanpa PHP (mis. GitHub Pages): counter tetap tersembunyi */ });
 })();
 
+/* ===== GELEMBUNG CHAT WHATSAPP: pesan bergiliran dengan animasi ketik ===== */
+(function initWaChat() {
+    var box = document.getElementById('wa-chat');
+    if (!box) return;
+    var out = box.querySelector('[data-wa-typed]');
+    var KEY = 'yotoroWaChatClosed';
+
+    var MESSAGES = [
+        'Hi, selamat datang di Yotoro Hills! 👋',
+        'Klik di sini untuk konsultasi dengan tim Yotoro Hill\'s.',
+        'Apakah mau camping? 🏕️',
+        'Atau mau trekking? 🥾',
+        'Ada juga tour keliling Danau Sentani 🚤'
+    ];
+
+    try { if (sessionStorage.getItem(KEY)) return; } catch (e) { /* storage diblokir: tetap tampil */ }
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null;
+    var stopped = false;
+
+    function later(fn, ms) { timer = setTimeout(function () { if (!stopped) fn(); }, ms); }
+
+    // Array.from memecah per karakter Unicode, jadi emoji tidak terpotong di tengah
+    function show(i) {
+        var chars = Array.from(MESSAGES[i]);
+        var next = (i + 1) % MESSAGES.length;
+        if (reduceMotion) {
+            out.textContent = MESSAGES[i];
+            return later(function () { show(next); }, 3500);
+        }
+        out.textContent = '';
+        box.classList.add('is-typing');
+        later(function () {
+            box.classList.remove('is-typing');
+            var n = 0;
+            (function type() {
+                out.textContent = chars.slice(0, ++n).join('');
+                if (n < chars.length) return later(type, 40);
+                later(function erase() {
+                    out.textContent = chars.slice(0, --n).join('');
+                    if (n > 0) return later(erase, 15);
+                    later(function () { show(next); }, 250);
+                }, 2400);
+            })();
+        }, 900);
+    }
+
+    box.querySelector('.wa-chat-close').addEventListener('click', function () {
+        stopped = true;
+        clearTimeout(timer);
+        box.hidden = true;
+        try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* abaikan */ }
+    });
+
+    // Muncul beberapa detik setelah halaman dibuka agar tidak mengganggu
+    setTimeout(function () {
+        if (stopped) return;
+        box.hidden = false;
+        show(0);
+    }, 2500);
+})();
+
 /* ===== TOMBOL BACK TO TOP ===== */
 function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });

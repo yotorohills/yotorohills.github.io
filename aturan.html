@@ -38,7 +38,7 @@
     <meta name="theme-color" content="#1a3c34">
 
     <!-- Styles (Tailwind ter-compile, lihat tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/css/app.css?v=20261116b">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261116g">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap">
@@ -72,7 +72,9 @@
           },
           "sameAs": [
             "https://www.instagram.com/yotorohills",
-            "https://www.facebook.com/yotorohills"
+            "https://www.facebook.com/yotorohills",
+            "https://whatsapp.com/channel/0029VateFlR9cDDZkY2eFt3n",
+            "https://www.youtube.com/@yotorohills"
           ]
         },
         {
@@ -125,8 +127,13 @@
     <header class="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
         <nav class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4" aria-label="Menu utama">
             <a href="./" aria-label="Yotoro Hills - Beranda" class="flex items-center gap-3">
-                <img src="images/logo-yotoro-hills-128.png" alt="Logo Yotoro Hills" width="48" height="48" class="h-10 w-10 lg:h-12 lg:w-12">
-                <span class="logo-text text-xl lg:text-2xl font-bold tracking-tight text-emerald-900">YOTORO HILLS</span>
+                <span class="relative shrink-0 h-10 w-[72px] lg:h-12 lg:w-24">
+                    <img src="images/logo-yotoro-hills-256.png" alt="Logo Yotoro Hills" width="96" height="96" class="absolute left-0 -top-1 h-[72px] w-[72px] lg:h-24 lg:w-24 rounded-full bg-white p-0.5 shadow-lg ring-1 ring-stone-200">
+                </span>
+                <span class="flex flex-col">
+                    <span class="logo-text text-xl lg:text-2xl font-bold tracking-tight text-emerald-900 leading-none">YOTORO HILLS</span>
+                    <span class="mt-1 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-600 leading-none">Camping &middot; Trekking &middot; Tour</span>
+                </span>
             </a>
             <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
                 <a href="./" class="nav-link text-emerald-900">Beranda</a>
@@ -322,12 +329,30 @@
                 <span aria-hidden="true">|</span>
                 <span>Tahun ini <b data-vc="year" class="text-white">-</b></span>
             </div>
+            <div class="mt-5 flex justify-center gap-3">
+                <a href="https://www.instagram.com/yotorohills" target="_blank" rel="noopener" aria-label="Instagram Yotoro Hills" title="Instagram" class="w-10 h-10 rounded-full border border-emerald-800 flex items-center justify-center text-emerald-200 hover:bg-amber-500 hover:border-amber-500 hover:text-emerald-950 transition-colors"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.facebook.com/yotorohills" target="_blank" rel="noopener" aria-label="Facebook Yotoro Hills" title="Facebook" class="w-10 h-10 rounded-full border border-emerald-800 flex items-center justify-center text-emerald-200 hover:bg-amber-500 hover:border-amber-500 hover:text-emerald-950 transition-colors"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://whatsapp.com/channel/0029VateFlR9cDDZkY2eFt3n" target="_blank" rel="noopener" aria-label="Saluran WhatsApp Yotoro Hills" title="Saluran WhatsApp" class="w-10 h-10 rounded-full border border-emerald-800 flex items-center justify-center text-emerald-200 hover:bg-amber-500 hover:border-amber-500 hover:text-emerald-950 transition-colors"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@yotorohills" target="_blank" rel="noopener" aria-label="YouTube Yotoro Hills" title="YouTube" class="w-10 h-10 rounded-full border border-emerald-800 flex items-center justify-center text-emerald-200 hover:bg-amber-500 hover:border-amber-500 hover:text-emerald-950 transition-colors"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+            </div>
             <p class="mt-4">© 2026 Yotoro Hills Adventures &amp; Outdoors</p>
             <p class="text-xs mt-3 flex items-center justify-center gap-2">
                 Powered by <a href="https://nokensoft.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:underline"><img src="images/logo-nokensoft-mark.png" alt="Logo Nokensoft" width="19" height="20" loading="lazy" class="h-5 w-auto rounded-[5px]">Nokensoft.com</a>
             </p>
         </div>
     </footer>
+
+    <!-- GELEMBUNG CHAT WHATSAPP: teks berganti dengan animasi ketik (lihat main.js) -->
+    <div id="wa-chat" class="wa-chat" hidden>
+        <a href="https://wa.me/6281344296053?text=Halo%20Admin%20Yotoro%20Hills%2C%20saya%20ingin%20bertanya%20seputar%20paket%20dan%20informasi%20Yotoro%20Hills." target="_blank" rel="noopener noreferrer" class="wa-chat-body" aria-label="Chat WhatsApp: konsultasi dengan tim Yotoro Hills">
+            <span class="wa-chat-avatar"><img src="images/logo-yotoro-hills-128.png" alt="" width="40" height="40"></span>
+            <span class="wa-chat-content">
+                <span class="wa-chat-name">Tim Yotoro Hills <span class="wa-chat-online">online</span></span>
+                <span class="wa-chat-text" aria-live="polite"><span class="wa-chat-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-wa-typed></span><span class="wa-chat-caret" aria-hidden="true"></span></span>
+            </span>
+        </a>
+        <button type="button" class="wa-chat-close" aria-label="Tutup pesan">&times;</button>
+    </div>
 
     <!-- TOMBOL MENGAMBANG: WhatsApp (desktop; di mobile ada di bottom nav) + Back to Top -->
     <div class="floating-actions fixed z-[90] flex flex-col-reverse items-center gap-3">
@@ -344,6 +369,6 @@
         </button>
     </div>
 
-    <script src="assets/js/main.js?v=20261116b"></script>
+    <script src="assets/js/main.js?v=20261116g"></script>
 </body>
 </html>

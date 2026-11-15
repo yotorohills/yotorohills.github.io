@@ -106,7 +106,7 @@ Bagian dari POKDARWIS Kampung Adat Kwadeware, Distrik Waibu. Dikembangkan oleh [
 
 ```bash
 git add .
-git commit -m "feature: perbaiki gambar jubi"
+git commit -m "feature: icon media sosial di footer, animasi teks wa"
 git push origin main
 ```
 
