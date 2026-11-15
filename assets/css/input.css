@@ -134,13 +134,13 @@ body {
     bottom: calc(5rem + env(safe-area-inset-bottom));
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
     body {
         padding-bottom: calc(4rem + env(safe-area-inset-bottom));
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     .hero-h {
         height: calc(100svh - 81px);
     }
