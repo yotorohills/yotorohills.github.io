@@ -100,3 +100,12 @@ Pastikan folder `data/` bisa ditulis oleh user PHP, misalnya `chown www-data:www
 ---
 
 Bagian dari POKDARWIS Kampung Adat Kwadeware, Distrik Waibu. Dikembangkan oleh [Nokensoft](https://nokensoft.com).
+
+
+## Git Commands 
+
+```
+git add .
+git commit -m "feature: visitor counter"
+git push origin main
+```
