@@ -167,7 +167,7 @@
             section { padding: 16px 0; }
             #canvas { break-after: page; }
             .block { padding: 8px 10px; }
-            .block ul { font-size: 9.5px; }
+            .block ul { font-size: 8.5px; }
             .block .q { display: none; }
             .stat, thead th, .vp, .tag, ol.reco li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .card, ol.reco li, tr { break-inside: avoid; }
@@ -181,7 +181,7 @@
             #canvas { padding-top: 8px; }
             #canvas h2, #canvas .sub { display: none; }
             .canvas {
-                grid-template-columns: repeat(10, 1fr);
+                grid-template-columns: 1fr 1fr 1.2fr 1.2fr 1fr 1fr 1.1fr 1.1fr .7fr .7fr;
                 grid-template-areas:
                     "kp kp ka ka vp vp cr cr cs cs"
                     "kp kp kr kr vp vp ch ch cs cs"
@@ -189,13 +189,13 @@
             }
             .block h3 { font-size: 10px; }
             .block h3 .num { width: 20px; height: 20px; font-size: 10px; }
-            .block ul { line-height: 1.38; padding-left: 14px; }
+            .block ul { line-height: 1.3; padding-left: 14px; }
             .block li { margin-bottom: 2px; }
             .block h3 { margin-bottom: 6px; }
             .tag { font-size: 8px; }
             .co ul, .rs ul { columns: 3; column-gap: 18px; }
 
-            /* Halaman: 1 kanvas · 2 harga + SWOT · 3 rekomendasi */
+            /* Halaman: 1 kanvas · 2 harga + SWOT · 3 biaya per paket · 4 rekomendasi · 5 merchandise */
             #harga { padding-bottom: 4px; border: 0 !important; }
             #harga .insight { margin-top: 12px !important; }
             #harga th, #harga td { padding: 4px 12px; font-size: 11px; line-height: 1.25; }
@@ -218,6 +218,16 @@
             ol.reco { gap: 6px; }
             ol.reco li { padding: 8px 14px 8px 50px; font-size: 11px; }
             ol.reco li::before { width: 22px; height: 22px; font-size: 11px; top: 8px; left: 14px; }
+            #biaya { padding-top: 8px; break-after: page; border: 0 !important; }
+            #biaya th, #biaya td { padding: 6px 10px; font-size: 10.5px; line-height: 1.3; }
+            #biaya .grid-2 { margin-top: 12px !important; gap: 12px; }
+            #biaya .card ul { font-size: 10.5px; line-height: 1.35; }
+            #rekomendasi { break-after: page; }
+            #merchandise { padding-top: 8px; }
+            #merchandise .grid-2 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+            #merchandise .card ul { font-size: 10.5px; line-height: 1.35; }
+            #merchandise .card li { margin-bottom: 3px; }
+            #merchandise .insight { margin-top: 12px !important; }
             #catatan { padding-top: 8px; }
             .note { font-size: 10px; padding: 8px 12px; }
         }
@@ -257,12 +267,14 @@
                     <li><b>Masyarakat &amp; tokoh adat Kampung Kwadeware</b> &mdash; pemilik hak ulayat lokasi Bukit Yotoro.</li>
                     <li><b>POKDARWIS Kwadeware</b> &amp; <b>Disbudpar Kab. Jayapura</b> &mdash; legalitas, pembinaan, promosi daerah.</li>
                     <li><b>Pemilik / motoris perahu</b> &amp; pengelola <b>Dermaga Patouw</b> &mdash; penyeberangan &amp; parkir.</li>
-                    <li><b>Universitas Cenderawasih</b> (program Kwadeware Tourism).</li>
-                    <li><b>Media &amp; platform</b>: Jubi, Tribun Papua, Sentani Airport, Traveloka Explore.</li>
+                    <li><b>Sanggar seni</b>: Yonokong Manaya, Robongholo &mdash; atraksi &amp; atribut budaya.</li>
+                    <li><b>Travel agent</b>: Papua Travel Guides, Waru Travel, Trek Papua.</li>
+                    <li><b>Kampus</b>: Universitas Cenderawasih (Kwadeware Tourism), Universitas Terbuka.</li>
+                    <li><b>Media &amp; kreatif</b>: Noken Media, Pace Kreatif, Pilot Drone Jayapura, Jubi, Tribun Papua, Sentani Airport, Traveloka Explore.</li>
+                    <li><b>Usaha lokal</b>: Me Coffee, Noken Mamta, BUMMA Namblong, UMKM kuliner, konveksi/sablon.</li>
                     <li><b>Nokensoft</b> &mdash; website &amp; teknologi digital.</li>
                     <li><b>Donatur</b> pembangunan glamping.</li>
-                    <li>UMKM kuliner lokal, fotografer &amp; konten kreator.</li>
-                    <li><span class="tag">POTENSI</span> Hotel &amp; agen perjalanan di Sentani / Jayapura, bandara, gereja &amp; sekolah sebagai mitra rombongan.</li>
+                    <li><span class="tag">POTENSI</span> Hotel, bandara, gereja &amp; sekolah sebagai mitra rombongan.</li>
                 </ul>
             </div>
 
@@ -271,13 +283,16 @@
                 <h3><span class="dot"></span>Key Activities<span class="num">7</span></h3>
                 <p class="q">Apa yang harus kami lakukan sehari-hari?</p>
                 <ul>
-                    <li><b>Operasional trip</b>: penyeberangan perahu, pemanduan trekking, camping, tour Waibu.</li>
-                    <li><b>Reservasi &amp; penjadwalan</b> slot via WhatsApp.</li>
-                    <li><b>Pemasaran digital</b>: konten Instagram, website, ulasan Google.</li>
-                    <li><b>Kebersihan &amp; konservasi</b> area (aturan sampah, api unggun, satwa &amp; flora).</li>
-                    <li><b>Pembangunan glamping</b> &amp; penggalangan donasi.</li>
-                    <li>Pelatihan pemandu &amp; standar keselamatan.</li>
-                    <li>Koordinasi dengan adat &amp; warga kampung.</li>
+                    <li><b>Operasional trip</b>: perahu, pemanduan trekking, camping, tour Waibu.</li>
+                    <li><b>Reservasi</b> slot via WhatsApp.</li>
+                    <li><b>Pemasaran digital</b>: Instagram, website, ulasan Google.</li>
+                    <li><b>Kebersihan &amp; konservasi</b> area.</li>
+                    <li><b>Layanan tambahan</b>: sewa lokasi kegiatan, foto pre-wedding &amp; foto atribut budaya.</li>
+                    <li><b>Penjualan cenderamata</b> (pre-order).</li>
+                    <li><b>Pelatihan SDM</b>: literasi digital, lingkungan, bisnis, keuangan, keselamatan.</li>
+                    <li><b>Kegiatan budaya</b>: kontribusi pesta rakyat adat (Yobeh, Akrua Yano), koordinasi penggiat budaya.</li>
+                    <li><b>Koordinasi</b> adat, warga &amp; penyedia pangan lokal.</li>
+                    <li><b>Berjejaring</b> dengan calon mitra baru; pembangunan glamping &amp; donasi.</li>
                 </ul>
             </div>
 
@@ -286,12 +301,13 @@
                 <h3><span class="dot"></span>Key Resources<span class="num">6</span></h3>
                 <p class="q">Aset apa yang kami butuhkan?</p>
                 <ul>
-                    <li><b>Lokasi</b>: savana Bukit Yotoro &plusmn;300 m di atas Danau Sentani, view Gunung Cycloop.</li>
-                    <li><b>Armada perahu motor</b>.</li>
+                    <li><b>Lokasi</b>: Bukit Yotoro (savana &plusmn;300 m di atas Danau Sentani), Pulau Mantai, Bukit Patouw, Dermaga Patouw.</li>
+                    <li><b>Fasilitas</b>: gazebo, ayunan, tempat duduk, tempat sampah, toilet, area api unggun.</li>
+                    <li><b>Armada</b>: perahu motor &amp; perahu kayu dayung.</li>
+                    <li><b>Peralatan</b>: tenda, alat tidur, drone, printer.</li>
                     <li><b>SDM</b>: pemandu pemuda lokal, motoris, admin.</li>
-                    <li><b>Perlengkapan camping</b>: tenda, alat tidur, area api unggun.</li>
                     <li><b>Legalitas</b> POKDARWIS &amp; SK Disbudpar.</li>
-                    <li><b>Aset digital &amp; brand</b>: yotorohills.id, @yotorohills, ulasan, liputan media.</li>
+                    <li><b>Brand</b>: yotorohills.id, @yotorohills, liputan media, desain merchandise.</li>
                 </ul>
             </div>
 
@@ -302,12 +318,15 @@
                 <ul>
                     <li><b>Panorama 360&deg;</b> Danau Sentani &amp; Gunung Cycloop, momen <b>sunrise &amp; sunset</b> dari puncak savana.</li>
                     <li><b>Akses lewat danau</b> dengan perahu motor &mdash; tenang, terasa seperti &ldquo;pulau pribadi&rdquo;.</li>
-                    <li><b>Paket all-in</b>: perahu PP, pemandu, tenda &amp; parkir sudah termasuk &mdash; tinggal datang.</li>
+                    <li><b>Paket all-in</b>: perahu PP, pemandu, tenda &amp; parkir sudah termasuk.</li>
                     <li><b>Dipandu pemuda lokal</b> Kampung Adat Kwadeware: pengalaman budaya yang autentik.</li>
-                    <li><b>Makin ramai makin hemat</b>: harga per orang turun hingga Rp 90.000 untuk rombongan.</li>
-                    <li><b>Tiga pengalaman</b> dalam satu destinasi: Trekking, Tour Waibu (2&ndash;3 destinasi budaya/pulau), Bermalam.</li>
-                    <li><b>Resmi &amp; aman</b>: dikelola POKDARWIS berizin Disbudpar, dengan aturan keselamatan dan kebersihan yang jelas.</li>
+                    <li><b>Edukasi budaya</b> masyarakat adat &mdash; sanggar seni, atribut budaya, pesta rakyat.</li>
+                    <li><b>Pelestarian lingkungan</b>: wisata dengan aturan sampah, api unggun &amp; perlindungan satwa/flora.</li>
+                    <li><b>Makin ramai makin hemat</b>: hingga Rp 90.000/org untuk rombongan.</li>
+                    <li><b>Tiga pengalaman</b>: Trekking, Tour Waibu (2&ndash;3 destinasi budaya/pulau), Bermalam.</li>
+                    <li><b>Resmi &amp; aman</b>: dikelola POKDARWIS berizin Disbudpar.</li>
                     <li><b>Wisata berdampak</b>: pendapatan kembali ke kampung adat.</li>
+                    <li><b>Kenangan dibawa pulang</b>: kaos &amp; pin cenderamata bermotif budaya Sentani.</li>
                     <li><span class="tag">SEGERA</span> <b>Glamping</b> bell tent premium di puncak bukit.</li>
                 </ul>
             </div>
@@ -317,12 +336,13 @@
                 <h3><span class="dot"></span>Customer Relationships<span class="num">4</span></h3>
                 <p class="q">Bagaimana kami menjalin hubungan?</p>
                 <ul>
-                    <li><b>Layanan personal via WhatsApp</b> &mdash; konsultasi, pesan, konfirmasi langsung dengan admin.</li>
+                    <li><b>Layanan personal via WhatsApp</b> &mdash; konsultasi, pesan, konfirmasi dengan admin.</li>
                     <li><b>Pendampingan pemandu</b> sepanjang trip.</li>
-                    <li><b>Harga nego</b> &amp; paket kustom untuk rombongan &gt;15 orang.</li>
-                    <li><b>Komunitas</b>: wajib tag @yotorohills, repost konten pengunjung.</li>
-                    <li>Ulasan Google (QR code) &amp; testimoni.</li>
-                    <li>Donatur dilibatkan dalam pembangunan glamping.</li>
+                    <li><b>Paket kustom</b> &amp; harga nego untuk rombongan &gt;15 orang, termasuk kolaborasi antar media/platform.</li>
+                    <li><b>Kolaborasi Instagram</b> dengan Pace Kreatif, Pinokio Pictures, Savo, Story in Papua, Nokensoft, Noken Media.</li>
+                    <li><b>Pengunjung lama</b>: sapa ulang, ajak kembali &amp; jadikan perekomendasi.</li>
+                    <li><b>Komunitas</b>: tag @yotorohills, repost konten; kaos jadi identitas &ldquo;alumni Yotoro&rdquo;.</li>
+                    <li>Ulasan Google (QR code), testimoni &amp; donatur glamping.</li>
                 </ul>
             </div>
 
@@ -331,12 +351,13 @@
                 <h3><span class="dot"></span>Channels<span class="num">3</span></h3>
                 <p class="q">Bagaimana pelanggan menemukan &amp; memesan?</p>
                 <ul>
-                    <li><b>WhatsApp</b> &mdash; kanal pemesanan utama + Saluran WhatsApp.</li>
-                    <li><b>Website yotorohills.id</b> &mdash; paket, galeri, flyer, SEO.</li>
+                    <li><b>WhatsApp</b> (pemesanan utama) &amp; <b>WA Channel</b>.</li>
+                    <li><b>Website yotorohills.id</b> &mdash; paket, galeri, cenderamata, SEO.</li>
                     <li><b>Media sosial</b>: Instagram, Facebook, YouTube.</li>
-                    <li><b>Google Maps &amp; Google Review</b>.</li>
-                    <li><b>Liputan media</b> &amp; listing (Traveloka Explore, Sentani Airport).</li>
-                    <li><b>Offline</b>: flyer trifold, getok tular, walk-in di Dermaga Patouw.</li>
+                    <li><b>Google Maps &amp; Review</b>.</li>
+                    <li><b>Liputan media</b>: Noken Media (kategori khusus Ekowisata Papua / Yotoro Hills), Traveloka Explore, Sentani Airport.</li>
+                    <li><b>Media cetak &amp; merchandise</b>: kartu nama, flyer trifold, kaos, pin.</li>
+                    <li><b>Offline</b>: getok tular, walk-in &amp; lapak di Dermaga Patouw.</li>
                 </ul>
             </div>
 
@@ -345,28 +366,33 @@
                 <h3><span class="dot"></span>Customer Segments<span class="num">1</span></h3>
                 <p class="q">Untuk siapa kami menciptakan nilai?</p>
                 <ul>
-                    <li><b>Wisatawan lokal</b> Sentani &amp; Jayapura &mdash; keluarga, pasangan, anak muda (akhir pekan &amp; libur).</li>
+                    <li><b>Wisatawan lokal</b> Sentani &amp; Jayapura &mdash; keluarga, pasangan, anak muda.</li>
                     <li><b>Traveler solo, fotografer &amp; konten kreator</b> &mdash; paket Mikro / private trip.</li>
-                    <li><b>Komunitas, gereja, sekolah &amp; kampus</b> &mdash; rombongan 10&ndash;15+ orang, retreat, reuni.</li>
-                    <li><b>Perusahaan &amp; instansi</b> &mdash; outing, gathering, team building.</li>
-                    <li><b>Wisatawan domestik luar Papua</b> &mdash; bandara Sentani dekat dengan Danau Sentani.</li>
-                    <li><span class="tag">POTENSI</span> <b>Wisatawan mancanegara</b> minat khusus alam &amp; budaya; segmen <b>premium</b> untuk glamping.</li>
+                    <li><b>Mahasiswa</b>, komunitas, gereja, sekolah &amp; kampus &mdash; rombongan, retreat, reuni.</li>
+                    <li><b>Perusahaan &amp; instansi pemerintahan</b> &mdash; outing, gathering, team building.</li>
+                    <li><b>Perhotelan &amp; travel agent</b> &mdash; menjual paket ke tamu mereka (B2B).</li>
+                    <li><b>Peneliti</b> budaya &amp; lingkungan.</li>
+                    <li><b>Wisatawan domestik luar Papua</b> &mdash; dekat Bandara Sentani.</li>
+                    <li><span class="tag">POTENSI</span> <b>Wisatawan mancanegara</b> &amp; segmen <b>premium</b> glamping.</li>
                 </ul>
             </div>
 
             <!-- 9. Cost Structure -->
             <div class="block co">
                 <h3><span class="dot"></span>Cost Structure<span class="num">9</span></h3>
-                <p class="q">Biaya apa yang paling penting?</p>
+                <p class="q">Biaya apa yang paling penting? (rincian per paket di bagian Struktur Biaya per Paket)</p>
                 <ul>
-                    <li><b>BBM &amp; perawatan perahu</b> &mdash; biaya variabel terbesar per trip.</li>
-                    <li><b>Honor pemandu &amp; motoris</b>.</li>
-                    <li><b>Perlengkapan camping</b>: pengadaan, perawatan &amp; penggantian.</li>
-                    <li><b>Kontribusi kampung adat</b> / retribusi &amp; kas POKDARWIS.</li>
-                    <li><b>Kebersihan</b> &amp; pengelolaan sampah.</li>
+                    <li><b>Trekking</b>: BBM perahu PP, honor pemandu &amp; motoris, parkir.</li>
+                    <li><b>Tour Waibu</b>: BBM rute keliling danau &amp; pulau (terjauh), pemandu, kontribusi destinasi budaya.</li>
+                    <li><b>Bermalam</b>: perahu antar-jemput 2 hari, honor pemandu menginap, tenda &amp; alat tidur, kayu bakar.</li>
+                    <li><b>Kustom / add-on</b>: makan dari penyedia pangan lokal, dokumentasi &amp; drone.</li>
+                    <li><b>Perawatan fasilitas &amp; armada</b>: gazebo, ayunan, toilet, tempat sampah, perahu.</li>
+                    <li><b>Kontribusi kampung adat</b>, kas POKDARWIS &amp; kegiatan budaya.</li>
                     <li><b>Keselamatan</b>: P3K, APAR, pelampung.</li>
-                    <li><b>Pemasaran &amp; digital</b>: domain, hosting, paket data, cetak flyer.</li>
-                    <li><b>Investasi glamping</b> (capex): bell tent, springbed, bedding, landasan kayu besi, upah tukang, mobilisasi material ke puncak &mdash; dibiayai donasi.</li>
+                    <li><b>SDM</b>: pelatihan literasi digital, lingkungan, bisnis, keuangan.</li>
+                    <li><b>Pemasaran</b>: domain, hosting, data, cetak kartu nama &amp; flyer, tinta printer.</li>
+                    <li><b>Merchandise</b>: produksi kaos &amp; pin (pre-order).</li>
+                    <li><b>Investasi</b> (capex): glamping (dibiayai donasi), drone, printer, fasilitas.</li>
                 </ul>
             </div>
 
@@ -379,9 +405,12 @@
                     <li><b>Paket Tour Waibu</b>: Rp 550.000 &ndash; Rp 2.300.000; kustom mulai Rp 150.000/org.</li>
                     <li><b>Paket Bermalam</b>: Rp 500.000 &ndash; Rp 3.150.000; kustom mulai Rp 200.000/org.</li>
                     <li><b>Add-on</b>: paket makan &amp; dokumentasi (rombongan besar).</li>
-                    <li><b>Tiket masuk &amp; penyeberangan</b> pengunjung walk-in (tunai).</li>
-                    <li><b>Donasi</b> &mdash; dana modal pembangunan glamping (bukan pendapatan operasional).</li>
-                    <li><span class="tag">POTENSI</span> Glamping premium, sewa alat camping, kuliner lokal, merchandise.</li>
+                    <li><b>Sewa tempat</b>: lokasi acara, foto pre-wedding &amp; foto atribut budaya.</li>
+                    <li><b>Sewa peralatan &amp; perlengkapan</b>: tenda, alat camping, perahu dayung, atribut budaya.</li>
+                    <li><b>Tiket masuk &amp; penyeberangan</b> walk-in (tunai).</li>
+                    <li><b>Merchandise</b>: kaos 7 desain, pin &amp; bundling dengan paket.</li>
+                    <li><b>Pendanaan</b>: donasi glamping, hibah/program pemerintah, sponsor/CSR (bukan pendapatan operasional).</li>
+                    <li><span class="tag">POTENSI</span> Glamping premium, kuliner lokal, merchandise lanjutan.</li>
                 </ul>
             </div>
 
@@ -471,6 +500,7 @@
                     <li>Legalitas resmi &amp; dukungan pemerintah daerah.</li>
                     <li>Dikelola masyarakat adat: autentik, ada nilai sosial.</li>
                     <li>Struktur harga jelas &amp; bertingkat.</li>
+                    <li>Jaringan mitra luas: sanggar seni, media kreatif, travel agent, kampus.</li>
                     <li>Kehadiran digital lengkap (web, IG, WA, Google).</li>
                 </ul>
             </div>
@@ -479,9 +509,10 @@
                 <ul>
                     <li>Pemesanan bergantung pada satu nomor WhatsApp / satu admin.</li>
                     <li>Belum ada sistem DP / pembayaran non-tunai yang terlihat.</li>
-                    <li>Fasilitas dasar terbatas (toilet, air bersih, peneduh).</li>
+                    <li>Fasilitas dasar masih perlu ditingkatkan (air bersih, peneduh).</li>
                     <li>Ulasan menyebut kotoran sapi di area &mdash; kebersihan perlu dijaga.</li>
                     <li>Kapasitas perahu &amp; tenda membatasi volume harian.</li>
+                    <li>Harga &amp; stok ukuran kaos belum tercantum di website.</li>
                 </ul>
             </div>
             <div class="card o">
@@ -490,8 +521,9 @@
                     <li>Glamping: segmen premium &amp; wisatawan luar daerah.</li>
                     <li>Pasar B2B: outing kantor, retreat gereja, study tour sekolah.</li>
                     <li>Bundling dengan Festival Danau Sentani &amp; destinasi Waibu lain.</li>
-                    <li>Add-on kuliner lokal (papeda, ikan danau) &amp; dokumentasi drone.</li>
-                    <li>Kerja sama hotel/bandara untuk wisatawan transit.</li>
+                    <li>Add-on kuliner lokal, drone, sewa tempat pre-wedding &amp; foto budaya.</li>
+                    <li>Hotel &amp; travel agent menjual paket ke tamu; kunjungan peneliti.</li>
+                    <li>Merchandise sebagai pendapatan di luar musim &amp; promosi berjalan.</li>
                 </ul>
             </div>
             <div class="card t">
@@ -508,6 +540,87 @@
     </div>
 </section>
 
+<!-- ===================== BIAYA PER PAKET ===================== -->
+<section id="biaya" style="background:#fff; border-top:1px solid var(--soft-line); border-bottom:1px solid var(--soft-line);">
+    <div class="wrap">
+        <h2 class="serif">Rincian Cost Structure: Biaya per Paket</h2>
+        <p class="sub">Fasilitas yang termasuk mengikuti halaman Paket di yotorohills.id. Kolom estimasi diisi dari catatan operasional (BBM, honor, kontribusi) agar margin tiap paket bisa dihitung.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paket</th>
+                        <th>Termasuk dalam harga</th>
+                        <th>Komponen biaya variabel</th>
+                        <th>Pemicu biaya terbesar</th>
+                        <th class="num">Estimasi biaya / trip</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Trekking</th>
+                        <td>Perahu motor PP, pemandu pemuda lokal, parkir Dermaga Patouw</td>
+                        <td>BBM perahu PP, honor motoris &amp; pemandu, parkir</td>
+                        <td>BBM &mdash; rute terpendek, biaya per trip paling rendah</td>
+                        <td class="num">Rp &hellip;&hellip;&hellip;</td>
+                    </tr>
+                    <tr>
+                        <th>Tour Waibu</th>
+                        <td>Perahu motor keliling danau &amp; pulau, pemandu, 2&ndash;3 destinasi budaya, parkir</td>
+                        <td>BBM rute keliling, honor motoris &amp; pemandu, kontribusi/tiket destinasi (mis. Pulau Mantai)</td>
+                        <td>BBM &mdash; jarak tempuh terjauh; atur rute per jumlah destinasi</td>
+                        <td class="num">Rp &hellip;&hellip;&hellip;</td>
+                    </tr>
+                    <tr>
+                        <th>Bermalam</th>
+                        <td>Perahu motor PP, tenda &amp; perlengkapan tidur, pemandu, area api unggun &amp; parkir</td>
+                        <td>Perahu antar &amp; jemput (2 hari), honor pemandu menginap, kayu bakar, cuci &amp; penyusutan tenda/alat tidur</td>
+                        <td>Honor pemandu 2 hari &amp; penyusutan perlengkapan</td>
+                        <td class="num">Rp &hellip;&hellip;&hellip;</td>
+                    </tr>
+                    <tr>
+                        <th>Kustom &amp; add-on</th>
+                        <td>Armada disesuaikan, pemandu, opsi paket makan &amp; dokumentasi</td>
+                        <td>Perahu tambahan, makan dari penyedia pangan lokal, fotografer/drone</td>
+                        <td>Jumlah perahu &mdash; hitung per kelipatan kapasitas</td>
+                        <td class="num">Rp &hellip;&hellip;&hellip;</td>
+                    </tr>
+                    <tr>
+                        <th>Layanan tambahan</th>
+                        <td>Sewa lokasi, foto pre-wedding, foto atribut budaya, sewa peralatan</td>
+                        <td>Perahu, pemandu, sewa atribut dari sanggar seni, operator drone</td>
+                        <td>Bagi hasil sanggar/fotografer &mdash; sepakati di awal</td>
+                        <td class="num">Rp &hellip;&hellip;&hellip;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+            <div class="card t">
+                <h3>Biaya tetap bulanan</h3>
+                <ul>
+                    <li>Perawatan fasilitas: gazebo, ayunan, tempat duduk, toilet, tempat sampah.</li>
+                    <li>Perawatan armada perahu motor &amp; perahu kayu dayung.</li>
+                    <li>Kebersihan, kontribusi kampung adat &amp; kas POKDARWIS.</li>
+                    <li>Pemasaran: domain, hosting, paket data, cetak kartu nama &amp; flyer, tinta printer.</li>
+                    <li>Pelatihan SDM (literasi digital, lingkungan, bisnis, keuangan) &amp; kontribusi kegiatan budaya (Yobeh, Akrua Yano).</li>
+                </ul>
+            </div>
+            <div class="card o">
+                <h3>Investasi (capex)</h3>
+                <ul>
+                    <li>Glamping: bell tent, springbed, bedding, landasan kayu besi, upah tukang, mobilisasi material &mdash; dibiayai donasi.</li>
+                    <li>Peralatan: drone, printer, tenda &amp; alat tidur tambahan.</li>
+                    <li>Fasilitas &amp; keselamatan: pelampung, P3K, APAR, penambahan gazebo/tempat duduk.</li>
+                    <li>Stok awal merchandise (kaos &amp; pin) &mdash; ditekan lewat pre-order.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ===================== REKOMENDASI ===================== -->
 <section id="rekomendasi" style="background:var(--emerald-50);">
     <div class="wrap">
@@ -517,20 +630,84 @@
             <li><span class="tag pri">PRIORITAS TINGGI</span><b>Fokus jual paket rombongan Bermalam ke segmen B2B.</b> Satu rombongan Bermalam Besar (Rp 3,15 jt) setara 12 trip Mikro, dengan biaya perahu &amp; pemandu yang hampir sama. Siapkan proposal PDF untuk kantor, gereja, sekolah, dan kampus, lalu tawarkan jadwal hari kerja.</li>
             <li><span class="tag pri">PRIORITAS TINGGI</span><b>Terapkan DP dan pembayaran non-tunai (QRIS/transfer).</b> DP 30&ndash;50% mengurangi pembatalan mendadak dan memudahkan perencanaan BBM serta pemandu. Kebijakan refund saat cuaca buruk sebaiknya ditulis jelas di website.</li>
             <li><span class="tag pri">PRIORITAS TINGGI</span><b>Standar keselamatan yang terlihat.</b> Pelampung untuk setiap penumpang, P3K, dan briefing singkat sebelum berangkat. Tampilkan standar ini di halaman Paket sebagai nilai jual, terutama untuk pelanggan instansi.</li>
-            <li><b>Naikkan nilai transaksi dengan add-on.</b> Paket makan kuliner lokal (kerja sama UMKM kampung), dokumentasi foto/drone, sewa alat camping, dan kayu bakar. Add-on menambah pendapatan per orang tanpa menambah trip perahu.</li>
+            <li><b>Naikkan nilai transaksi dengan add-on dan layanan tambahan.</b> Paket makan kuliner lokal, dokumentasi foto/drone, sewa peralatan, sewa tempat untuk acara, foto pre-wedding, dan foto atribut budaya bersama sanggar seni. Tetapkan daftar harga tertulis dan bagi hasil dengan mitra sejak awal.</li>
             <li><b>Rencanakan glamping sebagai tier premium.</b> Hitung harga per malam dari total biaya pembangunan dan target masa balik modal, lalu buka pre-order untuk donatur dan pelanggan setia. Laporkan progres donasi secara terbuka di halaman Donasi agar kepercayaan tumbuh.</li>
+            <li><b>Jadikan merchandise aliran pendapatan sekaligus media promosi.</b> Cantumkan harga dan ukuran kaos di halaman Cenderamata, jual dengan sistem pre-order agar tidak menumpuk stok, dan tawarkan bundling &ldquo;paket + kaos&rdquo; untuk rombongan. Rincian ada di bagian Strategi Merchandise.</li>
             <li><b>Kurangi ketergantungan pada satu admin.</b> Gunakan WhatsApp Business (katalog, label, balasan cepat) dan kalender slot bersama agar lebih dari satu orang bisa melayani pemesanan.</li>
-            <li><b>Kemitraan distribusi.</b> Titipkan flyer dan QR code di hotel Sentani, bandara, dan kafe tepi danau dengan komisi per pemesanan. Daftarkan paket di platform tur online.</li>
+            <li><b>Kemitraan distribusi.</b> Buat harga agen (net rate) untuk travel agent (Papua Travel Guides, Waru Travel, Trek Papua) dan hotel. Titipkan kartu nama, flyer, dan QR code di hotel Sentani, bandara, dan Me Coffee dengan komisi per pemesanan. Jadwalkan kolaborasi konten bulanan dengan Noken Media, Pace Kreatif, dan mitra media lain.</li>
             <li><b>Bagi hasil yang tertulis dan transparan</b> antara pengelola, pemandu, motoris, dan kas kampung adat. Ini menjaga dukungan masyarakat yang menjadi sumber daya utama bisnis.</li>
             <li><b>Ukur kinerja bulanan.</b> Catat jumlah trip per paket, jumlah peserta, pendapatan, biaya BBM, rating Google, dan sumber pelanggan (IG/web/getok tular). Penghitung pengunjung di website sudah tersedia sebagai indikator awal minat.</li>
         </ol>
     </div>
 </section>
 
+<!-- ===================== MERCHANDISE ===================== -->
+<section id="merchandise">
+    <div class="wrap">
+        <h2 class="serif">Strategi Merchandise</h2>
+        <p class="sub">Kaos cenderamata Yotoro Hill&#39;s (7 desain di halaman Cenderamata yotorohills.id) sebagai pendapatan tambahan, kenang-kenangan pengunjung, dan iklan berjalan.</p>
+
+        <div class="grid-2">
+            <div class="card o">
+                <h3>Produk &amp; desain</h3>
+                <ul>
+                    <li><b>Lini utama:</b> pin Yotoro Hill&#39;s (murah, mudah dibeli spontan) dan 7 desain kaos &mdash; Senja di Perahu, Perahu Adat Danau Sentani, Wadah Kulit Kayu, Tifa Ukir, Pengukir Tifa, Sepasang Tifa, Pesona Budaya Papua &mdash; dengan logo Yotoro Hill&#39;s di punggung.</li>
+                    <li><b>Fase lanjut:</b> topi, tumbler/botol minum, stiker, gantungan kunci, totebag.</li>
+                    <li><b>Produk khas kampung:</b> noken mini &amp; ukiran kecil buatan pengrajin Kwadeware &mdash; menambah nilai budaya dan pendapatan warga.</li>
+                    <li><b>Edisi terbatas:</b> kaos khusus Festival Danau Sentani, edisi pembukaan glamping, atau kaos &ldquo;I Made It to the Top&rdquo;.</li>
+                </ul>
+            </div>
+            <div class="card s">
+                <h3>Harga &amp; produksi</h3>
+                <ul>
+                    <li><b>Harga jual eceran:</b> usulan Rp 125.000&ndash;150.000 per kaos; harga rombongan (&ge;10 pcs) Rp 110.000&ndash;120.000.</li>
+                    <li><b>Estimasi HPP:</b> &plusmn;Rp 60.000&ndash;80.000 (kaos cotton combed + sablon/DTF) &mdash; margin kotor &plusmn;40&ndash;50%. <i>Perlu dikonfirmasi dengan penawaran konveksi.</i></li>
+                    <li><b>Pre-order:</b> kumpulkan pesanan + DP via WhatsApp, produksi per batch (mis. tiap 2 minggu) &mdash; modal kecil, tanpa stok mati.</li>
+                    <li><b>Stok penyangga kecil</b> (ukuran M&ndash;XL, 2&ndash;3 desain terlaris) untuk dijual langsung di dermaga.</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top:4px solid var(--emerald-800);">
+                <h3>Saluran penjualan</h3>
+                <ul>
+                    <li><b>Website</b>: lengkapi halaman Cenderamata dengan harga, tabel ukuran, dan status pre-order.</li>
+                    <li><b>WhatsApp Business</b>: katalog produk &amp; balasan cepat pemesanan kaos.</li>
+                    <li><b>Lapak di Dermaga Patouw</b> &amp; titik akhir trip &mdash; momen pembelian paling kuat adalah setelah turun dari bukit.</li>
+                    <li><b>Titip jual</b> di hotel Sentani, kafe tepi danau, dan toko oleh-oleh bandara (sistem konsinyasi).</li>
+                    <li><b>Instagram</b>: foto pengunjung memakai kaos di puncak &rarr; repost sebagai konten.</li>
+                </ul>
+            </div>
+            <div class="card t">
+                <h3>Bundling &amp; promosi</h3>
+                <ul>
+                    <li><b>Paket + kaos</b>: tambahan harga khusus per orang untuk rombongan (outing kantor, retreat, study tour) &mdash; kaos seragam sekaligus kenang-kenangan.</li>
+                    <li><b>Kaos untuk pemandu &amp; motoris</b>: seragam tim yang memperkuat citra resmi &amp; profesional.</li>
+                    <li><b>Hadiah donatur glamping</b>: kaos edisi khusus sebagai tanda terima kasih.</li>
+                    <li><b>Diskon trip berikutnya</b> untuk pengunjung yang datang memakai kaos Yotoro.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="insight" style="margin-top:20px;">
+            <div class="stat">
+                <div class="v">&plusmn;Rp 50&ndash;70 rb</div>
+                <div class="l">Estimasi laba kotor per kaos. 10 kaos per rombongan Bermalam Besar menambah &plusmn;Rp 0,5&ndash;0,7 jt tanpa menambah trip perahu.</div>
+            </div>
+            <div class="stat">
+                <div class="v">20%</div>
+                <div class="l">Target awal: 1 dari 5 pengunjung membeli merchandise. Ukur dari jumlah kaos terjual dibanding jumlah peserta trip per bulan.</div>
+            </div>
+            <div class="stat">
+                <div class="v">Kas kampung</div>
+                <div class="l">Sisihkan persentase tetap dari tiap penjualan untuk kas POKDARWIS / kampung adat, dan bagi hasil langsung untuk pengrajin produk khas.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section id="catatan" style="padding-top:32px;">
     <div class="wrap">
         <div class="note">
-            <b>Catatan sumber &amp; asumsi.</b> Isi kanvas disusun dari konten website yotorohills.id (Paket, Aturan, Donasi, Liputan, Testimoni, Kontak) dan liputan media yang ditautkan di sana. Komponen biaya belum dihitung nominalnya karena data operasional (BBM per trip, honor pemandu, bagi hasil kampung) belum tersedia. Lengkapi data tersebut untuk menyusun proyeksi laba-rugi dan titik impas.
+            <b>Catatan sumber &amp; asumsi.</b> Isi kanvas disusun dari konten website yotorohills.id (Paket, Aturan, Donasi, Liputan, Testimoni, Kontak, Cenderamata), catatan tambahan tim pengelola (Desember 2026), dan liputan media yang ditautkan di sana. Komponen biaya sudah dipetakan per paket, tetapi nominalnya belum diisi karena data operasional (BBM per trip, honor pemandu, bagi hasil kampung) belum tersedia. Lengkapi data tersebut untuk menyusun proyeksi laba-rugi dan titik impas.
             Liputan: <a href="https://jubi.id/kabupaten-jayapura/2025/destinasi-bukit-yotoro-jadi-daerah-pengembangan-pariwisata/" target="_blank" rel="noopener">Jubi (2025)</a>,
             <a href="https://papua.tribunnews.com/2021/07/23/bukit-yotoro-simpan-segudang-panorama-danau-sentani-jayapura" target="_blank" rel="noopener">Tribun Papua (2021)</a>,
             <a href="https://sentani-airport.co.id/id/wisata/index/bukit-yotoro-1" target="_blank" rel="noopener">Sentani Airport</a>,

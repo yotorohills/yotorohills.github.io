@@ -11,13 +11,13 @@ function sendToWhatsApp(event) {
     var pesan = document.getElementById('pesan').value;
 
     var teks = [
-        'Halo Admin Yotoro Hills, saya tertarik untuk memesan tiket/layanan.',
+        'Halo Admin Yotoro Hills, saya ingin memesan / bertanya tentang layanan Yotoro Hills.',
         '',
         '*Detail Pelanggan:*',
         '• Nama: ' + nama,
         '• Email: ' + email,
         '',
-        '*Paket yang Dipilih:*',
+        '*Keperluan:*',
         '👉 *' + paket + '*',
         '',
         '*Catatan/Pesan:*',

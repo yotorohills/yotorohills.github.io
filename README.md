@@ -7,7 +7,8 @@ Website resmi Yotoro Hills, destinasi wisata alam Bukit Yotoro di Kampung Kwadew
 ## Fitur Utama
 
 - **Beranda minimalis**: slider foto layar penuh dengan efek zoom.
-- **Paket wisata**: tiga kategori (Trekking, Tour Waibu, Bermalam) dengan lima tingkat paket. Setiap paket punya tombol **Pesan via WhatsApp** dengan pesan yang sudah terisi otomatis.
+- **Paket wisata**: tiga kategori (Trekking, Tour Waibu, Bermalam) dengan lima tingkat paket. Setiap paket punya tombol **Pesan via WhatsApp** dengan pesan yang sudah terisi otomatis. Dilengkapi **Layanan Tambahan** (makan, dokumentasi & drone, pre-wedding, foto atribut budaya, sewa tempat & peralatan) dan penawaran **rombongan & mitra**.
+- **Tentang**: nilai Yotoro Hills, lokasi & fasilitas, daftar mitra, dan ajakan kerja sama.
 - **Galeri**: foto dengan tampilan perbesar (lightbox).
 - **Testimoni**: ulasan Google dan QR code untuk memberi ulasan.
 - **Liputan media**: kartu artikel dari media yang bisa diklik.
@@ -21,11 +22,13 @@ Website resmi Yotoro Hills, destinasi wisata alam Bukit Yotoro di Kampung Kwadew
 | File | Halaman |
 |---|---|
 | `index.html` | Beranda |
+| `tentang.html` | Tentang, fasilitas & mitra |
 | `paket.html` | Paket & harga |
 | `galeri.html` | Galeri |
 | `testimoni.html` | Testimoni |
 | `liputan.html` | Liputan media |
 | `aturan.html` | Aturan & tata tertib |
+| `cenderamata.html` | Cenderamata (kaos & pin) |
 | `donasi.html` | Donasi |
 | `kontak.html` | Kontak & lokasi |
 

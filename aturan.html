@@ -38,7 +38,7 @@
     <meta name="theme-color" content="#1a3c34">
 
     <!-- Styles (Tailwind ter-compile, lihat tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/css/app.css?v=20261212n">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261212q">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@400;500;600&display=swap">
@@ -135,17 +135,25 @@
                     <span class="mt-1 text-xs xl:text-sm font-semibold text-stone-600 leading-none whitespace-nowrap">Camping<span class="text-amber-500 px-1">&bull;</span>Trekking<span class="text-amber-500 px-1">&bull;</span>Tour</span>
                 </span>
             </a>
-            <div class="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium">
+            <div class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium">
                 <a href="./" class="nav-link text-emerald-900">Beranda</a>
+                <a href="tentang.html" class="nav-link text-emerald-900">Tentang</a>
                 <a href="paket.html" class="nav-link text-emerald-900">Paket</a>
                 <a href="galeri.html" class="nav-link text-emerald-900">Galeri</a>
-                <a href="testimoni.html" class="nav-link text-emerald-900">Testimoni</a>
-                <a href="liputan.html" class="nav-link text-emerald-900">Liputan</a>
-                <a href="aturan.html" class="nav-link text-emerald-900 nav-active" aria-current="page">Aturan</a>
-                <a href="cenderamata.html" class="nav-link text-emerald-900">Cenderamata</a>
-                <a href="donasi.html" class="nav-link text-emerald-900">Donasi</a>
-                <a href="kontak.html" class="nav-link text-emerald-900">Kontak</a>
-                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download aria-label="Download Flyer" title="Download Flyer" class="inline-flex items-center gap-2 whitespace-nowrap bg-emerald-900 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span class="hidden xl:inline">Download Flyer</span></a>
+                <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
+                    <button type="button" @click="open = !open" :aria-expanded="open" aria-haspopup="true" aria-controls="menu-lainnya" class="nav-link inline-flex items-center gap-1.5 text-emerald-900 nav-active">
+                        Lainnya <i class="fa-solid fa-chevron-down text-[10px] transition-transform" :class="open &amp;&amp; 'rotate-180'" aria-hidden="true"></i>
+                    </button>
+                    <div id="menu-lainnya" x-show="open" x-cloak x-transition.origin.top.right class="absolute right-0 top-full mt-4 w-56 bg-white border border-stone-200 rounded-xl shadow-xl py-2 z-50">
+                        <a href="testimoni.html" class="flex items-center gap-3 px-4 py-2.5 text-emerald-900 hover:bg-stone-50 hover:text-amber-600 transition-colors"><i class="fa-solid fa-star w-4 text-center text-amber-500" aria-hidden="true"></i>Testimoni</a>
+                        <a href="liputan.html" class="flex items-center gap-3 px-4 py-2.5 text-emerald-900 hover:bg-stone-50 hover:text-amber-600 transition-colors"><i class="fa-solid fa-newspaper w-4 text-center text-amber-500" aria-hidden="true"></i>Liputan</a>
+                        <a href="aturan.html" aria-current="page" class="flex items-center gap-3 px-4 py-2.5 bg-amber-50 text-amber-600 transition-colors"><i class="fa-solid fa-clipboard-list w-4 text-center " aria-hidden="true"></i>Aturan</a>
+                        <a href="cenderamata.html" class="flex items-center gap-3 px-4 py-2.5 text-emerald-900 hover:bg-stone-50 hover:text-amber-600 transition-colors"><i class="fa-solid fa-shirt w-4 text-center text-amber-500" aria-hidden="true"></i>Cenderamata</a>
+                        <a href="donasi.html" class="flex items-center gap-3 px-4 py-2.5 text-emerald-900 hover:bg-stone-50 hover:text-amber-600 transition-colors"><i class="fa-solid fa-hand-holding-heart w-4 text-center text-amber-500" aria-hidden="true"></i>Donasi</a>
+                        <a href="kontak.html" class="flex items-center gap-3 px-4 py-2.5 text-emerald-900 hover:bg-stone-50 hover:text-amber-600 transition-colors"><i class="fa-solid fa-location-dot w-4 text-center text-amber-500" aria-hidden="true"></i>Kontak</a>
+                    </div>
+                </div>
+                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="inline-flex items-center gap-2 whitespace-nowrap bg-emerald-900 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Download Flyer</a>
             </div>
         </nav>
     </header>
@@ -160,6 +168,9 @@
              class="pb-safe fixed inset-x-0 bottom-0 z-[94] bg-white rounded-t-2xl shadow-2xl">
             <div class="w-10 h-1 bg-stone-300 rounded-full mx-auto mt-3"></div>
             <div class="grid grid-cols-3 gap-3 px-5 pt-5 pb-24">
+                <a href="tentang.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
+                    <i class="fa-solid fa-circle-info text-xl" aria-hidden="true"></i>Tentang
+                </a>
                 <a href="testimoni.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
                     <i class="fa-solid fa-star text-xl" aria-hidden="true"></i>Testimoni
                 </a>
@@ -178,7 +189,7 @@
                 <a href="kontak.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
                     <i class="fa-solid fa-location-dot text-xl" aria-hidden="true"></i>Kontak
                 </a>
-                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="col-span-3 flex items-center justify-center gap-2 py-4 rounded-xl text-sm font-medium bg-emerald-900 text-white">
+                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="col-span-2 flex items-center justify-center gap-2 py-4 rounded-xl text-sm font-medium bg-emerald-900 text-white">
                     <i class="fa-solid fa-file-arrow-down text-xl" aria-hidden="true"></i>Download Flyer
                 </a>
             </div>
@@ -373,6 +384,6 @@
         </button>
     </div>
 
-    <script src="assets/js/main.js?v=20261116h"></script>
+    <script src="assets/js/main.js?v=20261212p"></script>
 </body>
 </html>
