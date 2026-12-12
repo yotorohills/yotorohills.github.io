@@ -21,9 +21,12 @@ body {
     display: none !important;
 }
 
+/* Heading & teks brand: Caveat Brush (selaras branding merchandise) */
 .section-title,
 .logo-text {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Caveat Brush', cursive;
+    font-weight: 400;
+    letter-spacing: 0.01em;
 }
 
 /* HERO SLIDESHOW (efek zoom Ken Burns) */

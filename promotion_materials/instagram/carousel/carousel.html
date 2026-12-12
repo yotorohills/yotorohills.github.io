@@ -12,8 +12,9 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
+    html { font-synthesis-weight: none; } /* Caveat Brush hanya 1 ketebalan: jangan dipertebal palsu */
     :root {
         --hijau: #064e3b;
         --hijau-tua: #022c22;
@@ -47,12 +48,12 @@
     body.single .slide { margin: 0; display: none; }
     body.single .slide.aktif { display: flex; }
 
-    .serif { font-family: 'Playfair Display', serif; }
+    .serif { font-family: 'Caveat Brush', cursive; }
 
     /* ---------- Bilah atas: brand + nomor slide ---------- */
     .brand { display: flex; align-items: center; gap: 18px; flex: none; }
     .brand img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; }
-    .brand span { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 34px; color: var(--hijau); letter-spacing: -0.3px; }
+    .brand span { font-family: 'Caveat Brush', cursive; font-weight: 800; font-size: 34px; color: var(--hijau); letter-spacing: -0.3px; }
     .brand .no { margin-left: auto; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 600; color: var(--abu); letter-spacing: 1px; }
 
     /* ---------- Bilah bawah: alamat web ---------- */
@@ -74,7 +75,7 @@
     .web.ig { background: none; color: var(--hijau); box-shadow: inset 0 0 0 3px var(--hijau); }
 
     h2 {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Caveat Brush', cursive;
         color: var(--hijau);
         font-size: 76px;
         line-height: 1.05;
@@ -92,10 +93,10 @@
     .s-cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 78 59 / 0.9) 0%, rgb(6 78 59 / 0.45) 24%, rgb(6 78 59 / 0.1) 42%, rgb(6 78 59 / 0.12) 60%, rgb(6 78 59 / 0.65) 80%, rgb(2 44 34 / 0.96) 100%); }
     .s-cover .isi { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--pt) 72px var(--pb); }
     .s-cover .logo { width: 210px; height: 210px; border-radius: 50%; border: 6px solid #fff; }
-    .s-cover h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 150px; line-height: 0.95; margin-top: 36px; letter-spacing: -2px; }
+    .s-cover h1 { font-family: 'Caveat Brush', cursive; font-weight: 800; font-size: 150px; line-height: 0.95; margin-top: 36px; letter-spacing: -2px; }
     .s-cover .tag { margin-top: 30px; background: var(--hijau); padding: 14px 34px; border-radius: 999px; font-size: 26px; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; }
     .s-cover .bawah { margin-top: auto; }
-    .s-cover .aktivitas { font-size: 46px; font-weight: 700; }
+    .s-cover .aktivitas { font-size: 50px; font-weight: 700; margin-top: 30px; text-shadow: 0 2px 16px rgb(0 0 0 / 0.45); }
     .s-cover .aktivitas b { color: var(--amber); padding: 0 14px; }
     .s-cover .lokasi { font-size: 26px; margin-top: 16px; color: #d1fae5; }
     .s-cover .sosial { margin-top: 34px; }
@@ -204,9 +205,8 @@
     <div class="isi">
         <img class="logo" src="../../assets/logo-flat.jpg" alt="Logo Yotoro Hills">
         <h1>YOTORO<br>HILLS</h1>
-        <p class="tag">Adventures &amp; Outdoors</p>
+        <p class="aktivitas">Camping<b>&bull;</b>Trekking<b>&bull;</b>Tour</p>
         <div class="bawah">
-            <p class="aktivitas">Camping<b>&bull;</b>Trekking<b>&bull;</b>Tour</p>
             <p class="lokasi">Panorama Danau Sentani &middot; Kwadeware, Waibu &middot; Papua</p>
             <div class="sosial"><p class="web"><svg><use href="#i-web"/></svg>yotorohills.id</p><p class="web ig"><svg><use href="#i-ig"/></svg>@yotorohills</p></div>
             <p class="geser">Geser untuk info lengkap &rarr;</p>

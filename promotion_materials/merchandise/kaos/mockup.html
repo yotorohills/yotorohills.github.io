@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Mockup Kaos Yotoro Hills</title>
+<!--
+    Mockup merchandise kaos (tampak depan & belakang), 1080 x 1350 px (rasio 4:5).
+    Ganti foto sablon: ubah src .sablon-foto (assets/foto-1.jpg).
+    Judul depan memakai versi 2 (Caveat Brush) secara default.
+    Render PNG: chrome --headless --window-size=1080,1350 --screenshot=mockup-kaos-depan.png "mockup.html?sisi=depan"
+    (?sisi=belakang untuk tampak belakang; tanpa parameter = depan & belakang dalam satu gambar)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fredoka:wght@600;700&family=Inter:wght@500;600;700&display=swap">
+<style>
+    html { font-synthesis-weight: none; } /* Caveat Brush hanya 1 ketebalan: jangan dipertebal palsu */
+    :root {
+        --hijau: #064e3b;
+        --hijau-tua: #022c22;
+        --amber: #f59e0b;
+        --bg: #eee8df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1350px; overflow: hidden; }
+    body {
+        position: relative;
+        font-family: 'Inter', sans-serif;
+        background:
+            linear-gradient(rgba(6, 78, 59, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(6, 78, 59, 0.07) 1px, transparent 1px),
+            radial-gradient(ellipse 70% 55% at 50% 40%, #fbf8f3 0%, rgba(251, 248, 243, 0) 70%),
+            var(--bg);
+        background-size: 36px 36px, 36px 36px, auto, auto;
+    }
+
+    /* ---------- KAOS ---------- */
+    .kaos {
+        position: absolute;
+        top: 130px;
+        width: 540px;
+        height: 675px;
+        filter: drop-shadow(0 26px 30px rgba(41, 37, 36, 0.22)) drop-shadow(0 6px 8px rgba(41, 37, 36, 0.12));
+    }
+    .kaos.depan { left: 0; }
+    .kaos.belakang { left: 540px; }
+    .kaos > img.dasar { width: 100%; height: 100%; display: block; }
+    .kaos .tag {
+        position: absolute;
+        left: 0; right: 0; top: 690px;
+        text-align: center;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #78716c;
+    }
+
+    /* sablon: multiply agar lipatan kain ikut terlihat */
+    .sablon {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        mix-blend-mode: multiply;
+        color: var(--hijau);
+    }
+    .depan .sablon { top: 165px; width: 200px; }
+    .sablon .judul {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 33px;
+        line-height: 1;
+        letter-spacing: -0.3px;
+    }
+    .sablon .foto {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: 50% 42%;
+        margin: 9px 0 8px;
+        border-radius: 6px;
+        filter: saturate(1.08) contrast(1.04);
+    }
+    .sablon .sub {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+    }
+    .sablon .sub span { color: #b45309; padding: 0 4px; }
+
+    /* depan: judul di dalam foto, bagian atas, dengan border putih */
+    .depan .sablon { top: 188px; }
+    .bingkai { position: relative; }
+    .bingkai .foto { margin-top: 0; }
+    .bingkai .judul {
+        position: absolute;
+        left: 0; right: 0; top: 12px;
+        font-size: 31px;
+        -webkit-text-stroke: 5px #fff;
+        paint-order: stroke fill;
+    }
+    .bingkai .sub {
+        position: absolute;
+        left: 50%; top: 50px;
+        transform: translateX(-50%);
+        color: #1c1917;
+        background: #fff;
+        border-radius: 0;
+        padding: 2px 5px;
+        font-size: 8.5px;
+        white-space: nowrap;
+    }
+    .bingkai .sub span { color: #b45309; }
+
+    .belakang .sablon { top: 112px; width: 260px; }
+    .belakang .sablon .judul { font-size: 30px; }
+    .belakang .sablon .sub { font-size: 13px; margin-top: 6px; }
+    .belakang .sablon .sub.web { font-family: "Caveat Brush", cursive; font-weight: 400; font-size: 34px; line-height: 1; margin-top: 0; letter-spacing: 0.01em; }
+    .belakang .sablon .sub.baris2 { margin-top: 4px; }
+
+    /* ---------- POSTER TUNGGAL (?sisi=depan | ?sisi=belakang) ---------- */
+    body.tunggal .kaos { left: 270px; top: 70px; transform: scale(1.4); transform-origin: top center; }
+    body.tunggal .kaos .tag { display: none; }
+    body.sisi-depan .kaos.belakang,
+    body.sisi-belakang .kaos.depan { display: none; }
+    body.tunggal .label { bottom: 80px; }
+
+    /* ---------- FILE SABLON (?sisi=sablon): desain depan saja, latar transparan ---------- */
+    body.file-sablon { background: none; }
+    body.file-sablon .kaos.belakang, body.file-sablon .label, body.file-sablon .kaos .tag, body.file-sablon .dasar { display: none; }
+    body.file-sablon .kaos { left: 0; top: 0; width: 200px; height: 200px; filter: none; }
+    body.file-sablon .sablon { top: 0; left: 0; transform: none; mix-blend-mode: normal; }
+    body.file-sablon .bingkai .foto { margin: 0; }
+
+    /* ---------- VERSI 2 (&v=2): judul depan bergaya kuas, huruf kecil ---------- */
+    body.v2 .bingkai .judul {
+        font-family: "Caveat Brush", cursive;
+        font-weight: 400;
+        font-size: 38px;
+        letter-spacing: 0.3px;
+        line-height: 0.9;
+        top: 10px;
+        -webkit-text-stroke: 4.5px #fff;
+    }
+    body.v2 .bingkai .sub { top: 51px; }
+    /* teks di bawah foto (agar tidak menutupi wajah / obyek utama) */
+    body.v2.teks-bawah .bingkai .judul { top: auto; bottom: 30px; }
+    body.v2.teks-bawah .bingkai .sub { top: auto; bottom: 10px; }
+
+    /* ilustrasi transparan (stiker, mis. foto 6 tifa): judul di atas, web/IG di bawah judul, lalu ilustrasi */
+    body.ilustrasi .bingkai { display: flex; flex-direction: column; align-items: center; }
+    body.ilustrasi .bingkai .foto {
+        order: 3; width: auto; height: 240px; aspect-ratio: auto;
+        object-fit: contain; border-radius: 0; filter: none; margin: 10px 0 0;
+    }
+    body.v2.ilustrasi .bingkai .judul { order: 1; position: static; font-size: 42px; }
+    body.v2.ilustrasi .bingkai .sub { order: 2; position: static; transform: none; margin-top: 4px; font-size: 9.5px; }
+    body.file-sablon.ilustrasi .kaos { height: 330px; }
+    /* foto 7 (potret): ilustrasi sedikit lebih besar */
+    body.foto-7 .bingkai .foto { height: 275px; }
+    body.file-sablon.foto-7 .kaos { height: 370px; }
+    /* ilustrasi dengan teks di bawah (mis. foto 7): gambar, judul, lalu web/IG */
+    body.ilustrasi.teks-bawah .bingkai .foto { order: 1; margin: 0; }
+    body.v2.ilustrasi.teks-bawah .bingkai .judul { order: 2; margin-top: 6px; }
+    body.v2.ilustrasi.teks-bawah .bingkai .sub { order: 3; }
+    /* &polos=1: tanpa latar & label (kaos saja, latar transparan) untuk ditempel di poster */
+    body.polos { background: none !important; }
+    body.polos .label { display: none !important; }
+    /* tanpa teks: hanya obyek ilustrasi (mis. foto 6) */
+    body.tanpa-teks .bingkai .judul, body.tanpa-teks .bingkai .sub { display: none; }
+    body.ilustrasi.tanpa-teks .bingkai .foto { height: 290px; margin: 0; }
+    body.file-sablon.ilustrasi.tanpa-teks .kaos { height: 300px; }
+
+    /* ---------- LABEL ---------- */
+    .label {
+        position: absolute;
+        left: 0; right: 0; bottom: 130px;
+        text-align: center;
+    }
+    .label .kecil {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: #b45309;
+    }
+    .label h1 {
+        font-family: 'Caveat Brush', cursive;
+        font-size: 58px;
+        font-weight: 800;
+        color: var(--hijau);
+        margin-top: 10px;
+        line-height: 1.05;
+    }
+    .label .garis { width: 70px; height: 5px; background: var(--amber); margin: 20px auto 18px; }
+    .label .web {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 22px; font-weight: 600; color: #44403c;
+    }
+    .label .web img { width: 40px; height: 40px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<div class="kaos depan">
+    <img class="dasar" src="assets/kaos-depan.png" alt="Kaos tampak depan">
+    <div class="sablon">
+        <div class="bingkai">
+            <img class="foto sablon-foto" src="assets/foto-1.jpg" alt="Foto sablon">
+            <div class="judul">Yotoro Hill's</div>
+            <div class="sub">yotorohills.id<span>|</span>@yotorohills</div>
+        </div>
+    </div>
+    <div class="tag">Depan</div>
+</div>
+
+<div class="kaos belakang">
+    <img class="dasar" src="assets/kaos-belakang.png" alt="Kaos tampak belakang">
+    <div class="sablon">
+        <div class="sub web">yotorohills.id</div>
+        <div class="sub baris2">@yotorohills</div>
+    </div>
+    <div class="tag">Belakang</div>
+</div>
+
+<div class="label">
+    <div class="kecil">Merchandise Yotoro Hills<span id="sisi"></span></div>
+    <h1>Kaos Yotoro Hill's</h1>
+    <div class="garis"></div>
+    <div class="web"><img src="../../assets/print/logo-flat.jpg" alt="">yotorohills.id &middot; @yotorohills</div>
+</div>
+
+<script>
+    // ?sisi=depan atau ?sisi=belakang -> poster satu sisi; tanpa parameter -> depan & belakang
+    const q = new URLSearchParams(location.search);
+    const sisi = q.get("sisi");
+    // versi 2 (judul Caveat Brush) jadi default; versi 1 (Fredoka) sudah tidak dipakai
+    if (q.get("v") !== "1") document.body.classList.add("v2");
+    // ?foto=1..5 -> ganti foto sablon depan
+    const foto = q.get("foto");
+    const png = ["6", "7"];                 // ilustrasi transparan (stiker)
+    if (foto) document.querySelector(".sablon-foto").src = "assets/foto-" + foto + (png.includes(foto) ? ".png" : ".jpg");
+    if (png.includes(foto)) document.body.classList.add("ilustrasi");
+    if (foto) document.body.classList.add("foto-" + foto);
+    if (q.get("polos")) document.body.classList.add("polos");
+    const tanpaTeks = ["6"];          // desain hanya gambar obyek, tanpa judul & web/IG
+    if (tanpaTeks.includes(foto)) document.body.classList.add("tanpa-teks");
+    // foto yang obyek utamanya di atas -> teks dipindah ke bawah (bisa dipaksa: &teks=atas|bawah)
+    const teks = q.get("teks") || (["4", "5", "7"].includes(foto) ? "bawah" : "atas");
+    if (teks === "bawah") document.body.classList.add("teks-bawah");
+    // geser potongan foto agar obyek utama tidak tertutup teks
+    const posisi = { "5": "50% 100%" };
+    if (posisi[foto]) document.querySelector(".sablon-foto").style.objectPosition = posisi[foto];
+    if (sisi === "sablon") document.body.classList.add("file-sablon");
+    if (sisi === "depan" || sisi === "belakang") {
+        document.body.classList.add("tunggal", "sisi-" + sisi);
+        document.getElementById("sisi").textContent = " \u00b7 Tampak " + (sisi === "depan" ? "Depan" : "Belakang");
+    }
+</script>
+</body>
+</html>

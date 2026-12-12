@@ -10,8 +10,9 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@500;600;700&display=swap">
 <style>
+    html { font-synthesis-weight: none; } /* Caveat Brush hanya 1 ketebalan: jangan dipertebal palsu */
     :root { --hijau: #064e3b; --hijau-tua: #022c22; --amber: #f59e0b; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--hijau-tua); font-family: 'Inter', sans-serif; color: #fff; }
@@ -26,9 +27,9 @@
     .isi { position: relative; height: 100%; width: 700px; padding: 56px 64px; display: flex; flex-direction: column; }
     .brand { display: flex; align-items: center; gap: 16px; }
     .brand img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; }
-    .brand span { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 28px; letter-spacing: 0.5px; }
+    .brand span { font-family: 'Caveat Brush', cursive; font-weight: 800; font-size: 28px; letter-spacing: 0.5px; }
     .eyebrow { margin-top: auto; font-size: 20px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--amber); }
-    h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 76px; line-height: 1.02; margin-top: 12px; letter-spacing: -0.5px; }
+    h1 { font-family: 'Caveat Brush', cursive; font-weight: 800; font-size: 76px; line-height: 1.02; margin-top: 12px; letter-spacing: -0.5px; }
     h1::after { content: ''; display: block; width: 96px; height: 7px; background: var(--amber); margin-top: 22px; }
     .sub { font-size: 25px; line-height: 1.4; color: #d1fae5; margin-top: 20px; max-width: 560px; }
     .sosial { display: flex; gap: 14px; margin-top: 34px; }
@@ -55,7 +56,7 @@
 
 <script>
     // Data tiap halaman: foto sesuai tema + teks
-    var G = '../../images/gallery/', A = '../assets/';
+    var G = '../../images/gallery/', A = '../assets/', K = '../merchandise/kaos/assets/';
     var DATA = {
         beranda:   { foto: [A + 'cover-perahu-sunset.webp'], pos: '70% 45%', eyebrow: 'Camping · Trekking · Tour', judul: 'Bukit Yotoro<br>Danau Sentani', sub: 'Wisata alam Bukit Yotoro di Kampung Kwadeware, Waibu, Kabupaten Jayapura.' },
         paket:     { foto: [A + 'perahu-danau.webp'], pos: 'center 38%', eyebrow: 'Trekking · Tour · Bermalam', judul: 'Pilihan Paket<br>Petualangan', sub: 'Sudah termasuk perahu motor &amp; pemandu lokal. Pesan langsung via WhatsApp.' },
@@ -64,6 +65,7 @@
         liputan:   { foto: [G + '7.jpg'], pos: 'center', eyebrow: 'Jubi · Tribun Papua · Traveloka', judul: 'Liputan<br>Media', sub: 'Bukit Yotoro, destinasi wisata unggulan Kabupaten Jayapura.' },
         aturan:    { foto: [G + '11.jpg'], pos: 'center', eyebrow: 'Sapta Pesona Pariwisata', judul: 'Aturan &amp;<br>Tata Tertib', sub: 'Jaga kebersihan, keselamatan, alam, dan adat Kampung Kwadeware.' },
         donasi:    { foto: [G + '4.jpg'], pos: '70% center', eyebrow: 'Penggalangan Dana', judul: 'Donasi<br>Glamping', sub: 'Bersama membangun glamping ramah alam di puncak Bukit Yotoro.' },
+        cenderamata: { foto: [K + 'foto-2.jpg', K + 'foto-4.jpg', K + 'foto-5.jpg'], eyebrow: 'Kaos Yotoro Hill&#39;s', judul: 'Cenderamata<br>Yotoro Hill&#39;s', sub: 'Kaos ilustrasi alam &amp; budaya Danau Sentani. Pesan via WhatsApp.' },
         kontak:    { foto: [G + '5.jpg'], pos: 'center 60%', eyebrow: 'Kwadeware, Waibu · Jayapura', judul: 'Hubungi Kami<br>&amp; Lokasi', sub: 'WhatsApp +62 813-4429-6053 · reservasi camping, trekking &amp; tour.' }
     };
     var d = DATA[location.hash.slice(1)] || DATA.beranda;

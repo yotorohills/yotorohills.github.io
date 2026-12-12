@@ -38,10 +38,10 @@
     <meta name="theme-color" content="#1a3c34">
 
     <!-- Styles (Tailwind ter-compile, lihat tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/css/app.css?v=20261116h">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261212l">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@400;500;600&display=swap">
     <!-- Ikon dimuat tanpa memblokir render -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -131,20 +131,21 @@
                     <img src="images/logo-yotoro-hills-256.png" alt="Logo Yotoro Hills" width="96" height="96" class="absolute left-0 -top-1 h-[72px] w-[72px] lg:h-24 lg:w-24 rounded-full bg-white p-0.5 shadow-lg ring-1 ring-stone-200">
                 </span>
                 <span class="flex flex-col">
-                    <span class="logo-text text-xl lg:text-2xl font-bold tracking-tight text-emerald-900 leading-none">YOTORO HILLS</span>
-                    <span class="mt-1 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-600 leading-none">Camping &middot; Trekking &middot; Tour</span>
+                    <span class="logo-text text-2xl lg:text-[2.1rem] font-bold tracking-tight text-emerald-900 leading-none">Yotoro Hill's</span>
+                    <span class="mt-1 text-xs xl:text-sm font-semibold text-stone-600 leading-none whitespace-nowrap">Camping<span class="text-amber-500 px-1">&bull;</span>Trekking<span class="text-amber-500 px-1">&bull;</span>Tour</span>
                 </span>
             </a>
-            <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
+            <div class="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium">
                 <a href="./" class="nav-link text-emerald-900">Beranda</a>
                 <a href="paket.html" class="nav-link text-emerald-900">Paket</a>
                 <a href="galeri.html" class="nav-link text-emerald-900">Galeri</a>
                 <a href="testimoni.html" class="nav-link text-emerald-900">Testimoni</a>
                 <a href="liputan.html" class="nav-link text-emerald-900 nav-active" aria-current="page">Liputan</a>
                 <a href="aturan.html" class="nav-link text-emerald-900">Aturan</a>
+                <a href="cenderamata.html" class="nav-link text-emerald-900">Cenderamata</a>
                 <a href="donasi.html" class="nav-link text-emerald-900">Donasi</a>
                 <a href="kontak.html" class="nav-link text-emerald-900">Kontak</a>
-                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="inline-flex items-center gap-2 bg-emerald-900 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>Download Flyer</a>
+                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download aria-label="Download Flyer" title="Download Flyer" class="inline-flex items-center gap-2 whitespace-nowrap bg-emerald-900 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span class="hidden xl:inline">Download Flyer</span></a>
             </div>
         </nav>
     </header>
@@ -168,13 +169,16 @@
                 <a href="aturan.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
                     <i class="fa-solid fa-clipboard-list text-xl" aria-hidden="true"></i>Aturan
                 </a>
+                <a href="cenderamata.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
+                    <i class="fa-solid fa-shirt text-xl" aria-hidden="true"></i>Cenderamata
+                </a>
                 <a href="donasi.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
                     <i class="fa-solid fa-hand-holding-heart text-xl" aria-hidden="true"></i>Donasi
                 </a>
                 <a href="kontak.html" class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-stone-50 text-emerald-900">
                     <i class="fa-solid fa-location-dot text-xl" aria-hidden="true"></i>Kontak
                 </a>
-                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="flex flex-col items-center gap-2 py-4 rounded-xl text-sm font-medium bg-emerald-900 text-white">
+                <a href="promotion_materials/flyer/flyer-trifold-yotoro-hills-A4.pdf" download class="col-span-3 flex items-center justify-center gap-2 py-4 rounded-xl text-sm font-medium bg-emerald-900 text-white">
                     <i class="fa-solid fa-file-arrow-down text-xl" aria-hidden="true"></i>Download Flyer
                 </a>
             </div>
