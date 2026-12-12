@@ -39,7 +39,7 @@
     <link rel="preload" as="image" href="images/gallery/slider1.jpg">
 
     <!-- Styles (Tailwind ter-compile, lihat tailwind.config.js) -->
-    <link rel="stylesheet" href="assets/css/app.css?v=20261212l">
+    <link rel="stylesheet" href="assets/css/app.css?v=20261212n">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@400;500;600&display=swap">
@@ -204,7 +204,11 @@
             <img src="images/hero/model-budaya.webp" alt="Perempuan Papua berbusana adat dengan mahkota bulu" width="760" height="1093" fetchpriority="high"
                  class="hidden xl:block absolute bottom-0 right-[2%] 2xl:right-[6%] z-[6] h-[94%] w-auto pointer-events-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]">
 
-            <div class="relative z-10 px-6 text-center text-white xl:text-left xl:w-full xl:max-w-7xl xl:mx-auto xl:pl-12">
+            <!-- Model budaya di tengah bawah, di bawah judul & tagline (layar < xl) -->
+            <img src="images/hero/model-budaya.webp" alt="" aria-hidden="true" width="760" height="1093"
+                 class="xl:hidden absolute bottom-0 left-1/2 -translate-x-1/2 z-[4] h-[52%] lg:h-[48%] w-auto pointer-events-none drop-shadow-[0_16px_30px_rgba(0,0,0,0.45)]">
+
+            <div class="relative z-10 px-6 text-center text-white self-start pt-[9vh] lg:pt-[6vh] xl:self-auto xl:pt-0 xl:text-left xl:w-full xl:max-w-7xl xl:mx-auto xl:pl-12">
                 <h1 class="logo-text text-6xl sm:text-8xl md:text-9xl lg:text-[10rem] leading-none font-bold tracking-tight">Yotoro Hill's</h1>
                 <p class="mt-4 text-lg sm:text-xl md:text-2xl font-semibold">Camping<span class="text-amber-400 px-2">&bull;</span>Trekking<span class="text-amber-400 px-2">&bull;</span>Tour Danau Sentani</p>
                 <div class="mt-10 hidden lg:flex flex-row gap-4 justify-center xl:justify-start">
