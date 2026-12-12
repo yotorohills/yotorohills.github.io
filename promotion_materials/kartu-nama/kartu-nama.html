@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kartu Nama Yotoro Hills</title>
+<!--
+    Kartu nama bolak-balik, ukuran standar 90 x 55 mm.
+    Halaman 1 = DEPAN    : logo, nama, galeri foto
+    Halaman 2 = BELAKANG : info kontak + QR code ke https://yotorohills.id
+    Buat PDF: buka di Chrome/Edge > Print > Save as PDF, Margins: None,
+    centang "Background graphics". Percetakan: cetak bolak-balik, potong 90 x 55 mm.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+    @page { size: 90mm 55mm; margin: 0; }
+
+    :root {
+        --hijau: #064e3b;
+        --hijau-tua: #022c22;
+        --amber: #f59e0b;
+        --krem: #fafaf9;
+        --teks: #292524;
+        --abu: #78716c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-family: 'Inter', sans-serif;
+        color: var(--teks);
+    }
+
+    @media screen {
+        body { background: #a8a29e; padding: 10mm 0; }
+        .kartu { margin: 0 auto 8mm; box-shadow: 0 4px 24px #57534e; border-radius: 2mm; }
+    }
+
+    .kartu {
+        position: relative;
+        width: 90mm;
+        height: 55mm;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+    }
+    .kartu:last-child { page-break-after: auto; break-after: auto; }
+
+    svg.ic { width: 2.6mm; height: 2.6mm; fill: var(--amber); flex: none; }
+
+    /* ---------- DEPAN ---------- */
+    .depan {
+        background: var(--hijau-tua);
+        color: #fff;
+        padding: 4.5mm 5mm 4.5mm;
+        display: flex;
+        flex-direction: column;
+    }
+    .depan .kepala {
+        display: flex;
+        align-items: center;
+        gap: 2.6mm;
+    }
+    .depan .web {
+        margin-left: auto;
+        align-self: flex-start;
+        display: inline-flex; align-items: center; gap: 1mm;
+        border: 0.3mm solid var(--amber);
+        border-radius: 10mm;
+        padding: 0.8mm 2.2mm;
+        font-size: 6pt;
+        font-weight: 700;
+        letter-spacing: 0.2pt;
+        white-space: nowrap;
+    }
+    .depan .web svg.ic { width: 2.4mm; height: 2.4mm; }
+    .depan .logo {
+        width: 12mm; height: 12mm;
+        border-radius: 50%;
+        border: 0.4mm solid #fff;
+        display: block;
+        flex: none;
+    }
+    .depan h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 15pt;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.2pt;
+    }
+    .depan .tag {
+        font-size: 5.4pt;
+        font-weight: 600;
+        letter-spacing: 1.1pt;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-top: 1.4mm;
+    }
+    .depan .galeri {
+        display: flex;
+        gap: 2.2mm;
+        margin-top: auto;
+        align-items: flex-start;
+    }
+    .depan .galeri img {
+        flex: 1;
+        min-width: 0;
+        height: 28mm;
+        object-fit: cover;
+        border-radius: 10mm;
+        border: 0.3mm solid #fff;
+        display: block;
+    }
+    .depan .galeri img:nth-child(odd) { margin-top: 2.5mm; }
+
+    /* ---------- BELAKANG ---------- */
+    .belakang {
+        background-color: var(--krem);
+        background-image:
+            linear-gradient(rgba(6, 78, 59, 0.06) 0.08mm, transparent 0.08mm),
+            linear-gradient(90deg, rgba(6, 78, 59, 0.06) 0.08mm, transparent 0.08mm);
+        background-size: 3mm 3mm;
+        background-position: -0.04mm -0.04mm;
+        display: grid;
+        grid-template-columns: 1fr 33mm;
+    }
+    .belakang .teks {
+        padding: 5.5mm 4mm 4.5mm 6mm;
+        display: flex;
+        flex-direction: column;
+    }
+    .belakang h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--hijau);
+        font-size: 12pt;
+        line-height: 1.1;
+    }
+    .belakang h2::after {
+        content: '';
+        display: block;
+        width: 8mm; height: 0.6mm;
+        background: var(--amber);
+        margin-top: 1.6mm;
+    }
+    .belakang .kontak { margin-top: 2.6mm; display: grid; gap: 1.4mm; }
+    .belakang .row { display: flex; align-items: flex-start; gap: 1.6mm; font-size: 6.1pt; line-height: 1.3; }
+    .belakang .row svg.ic { fill: var(--hijau); }
+    .belakang .row b { font-weight: 700; color: var(--hijau); }
+    .belakang .url {
+        margin-top: auto;
+        align-self: flex-start;
+        display: inline-flex; align-items: center; gap: 1.2mm;
+        background: var(--hijau);
+        color: #fff;
+        font-weight: 700;
+        font-size: 7pt;
+        letter-spacing: 0.2pt;
+        padding: 1mm 2.6mm;
+        border-radius: 10mm;
+    }
+    .belakang .kanan {
+        background: var(--hijau);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.8mm;
+        position: relative;
+    }
+    .belakang .kanan::before {
+        content: '';
+        position: absolute; left: 0; top: 7mm; bottom: 7mm;
+        width: 0.6mm; background: var(--amber);
+    }
+    .belakang .qr {
+        width: 25mm; height: 25mm;
+        background: #fff;
+        padding: 0.8mm;
+        border-radius: 1.2mm;
+    }
+    .belakang .qr img { width: 100%; height: 100%; display: block; }
+    .belakang .scan {
+        font-size: 5.2pt;
+        font-weight: 700;
+        letter-spacing: 1.1pt;
+        text-transform: uppercase;
+        color: var(--amber);
+    }
+</style>
+</head>
+<body>
+
+<!-- ===================== DEPAN ===================== -->
+<section class="kartu depan">
+    <div class="kepala">
+        <img class="logo" src="../assets/print/logo-flat.jpg" alt="Logo Yotoro Hills">
+        <div>
+            <h1>Yotoro Hills</h1>
+            <div class="tag">Camping &middot; Trekking &middot; Tour</div>
+        </div>
+        <div class="web">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.7-5.6a16.5 16.5 0 000-4h3.4a8 8 0 010 4h-3.4z"/></svg>
+            yotorohills.id
+        </div>
+    </div>
+    <div class="galeri">
+            <img src="galeri/galeri-1.jpg" alt="Memotret senja dari bukit">
+            <img src="galeri/galeri-2.jpg" alt="Perahu di Danau Sentani saat senja">
+            <img src="galeri/galeri-3.jpg" alt="Berperahu saat senja">
+            <img src="galeri/galeri-4.jpg" alt="Camping di bukit">
+    </div>
+</section>
+
+<!-- ===================== BELAKANG ===================== -->
+<section class="kartu belakang">
+    <div class="teks">
+        <h2>Hubungi Kami</h2>
+        <div class="kontak">
+            <div class="row">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+                <span>Kampung Kwadeware, Distrik Waibu,<br>Kab. Jayapura &ndash; Papua</span>
+            </div>
+            <div class="row">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>
+                <span><b>+62 813-4429-6053</b> (WhatsApp)</span>
+            </div>
+            <div class="row">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v.5l8 5 8-5V6H4zm0 2.8V18h16V8.8l-8 5-8-5z"/></svg>
+                <span>yotorohills@gmail.com</span>
+            </div>
+            <div class="row">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm5.5-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></svg>
+                <span>@yotorohills</span>
+            </div>
+        </div>
+        <div class="url">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.7-5.6a16.5 16.5 0 000-4h3.4a8 8 0 010 4h-3.4z"/></svg>
+            yotorohills.id
+        </div>
+    </div>
+    <div class="kanan">
+        <div class="qr"><img src="../assets/qr-website.svg" alt="QR code ke yotorohills.id"></div>
+        <div class="scan">Scan saya</div>
+    </div>
+</section>
+
+</body>
+</html>

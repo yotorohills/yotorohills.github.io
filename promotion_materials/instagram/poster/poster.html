@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Poster Instagram Yotoro Hills</title>
+<!--
+    Poster Instagram dari foto baru di assets/foto-*.png
+    #poster-1 ... #poster-8 -> feed 4:5 (1080 x 1350)
+    #story-1  ... #story-8  -> story 9:16 (1080 x 1920)
+    Tanpa hash: semua poster ditampilkan berurutan untuk pratinjau.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+    :root {
+        --hijau: #064e3b;
+        --hijau-tua: #022c22;
+        --hijau-muda: #d1fae5;
+        --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #a8a29e; font-family: 'Inter', sans-serif; color: #fff; }
+    body.single { background: #000; }
+
+    .poster {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        margin: 0 auto 40px;
+        background: var(--hijau-tua);
+        display: flex;
+        flex-direction: column;
+        padding: 60px 72px 64px;
+    }
+    body.single .poster { margin: 0; display: none; }
+    body.single .poster.aktif { display: flex; }
+
+    .poster > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .poster > .shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg,
+            rgb(2 44 34 / 0.72) 0%, rgb(2 44 34 / 0.25) 16%, rgb(2 44 34 / 0) 30%,
+            rgb(2 44 34 / 0) 44%, rgb(2 44 34 / 0.55) 62%, rgb(2 44 34 / 0.93) 80%, rgb(2 44 34 / 0.98) 100%);
+    }
+    .poster > *:not(.bg):not(.shade) { position: relative; }
+
+    /* Bilah atas */
+    .brand { display: flex; align-items: center; gap: 18px; }
+    .brand img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid #fff; }
+    .brand span { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 34px; letter-spacing: 0.5px; text-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
+    .brand .lok { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 600; background: rgb(2 44 34 / 0.55); border: 2px solid rgb(255 255 255 / 0.5); padding: 10px 20px; border-radius: 999px; backdrop-filter: blur(6px); }
+    .brand .lok svg { width: 24px; height: 24px; fill: var(--amber); }
+
+    /* Isi bawah */
+    .isi { margin-top: auto; }
+    .eyebrow { display: inline-block; background: var(--amber); color: var(--hijau-tua); font-weight: 700; font-size: 24px; letter-spacing: 4px; text-transform: uppercase; padding: 10px 24px; border-radius: 999px; }
+    h1 { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 104px; line-height: 0.98; letter-spacing: -1.5px; margin-top: 26px; text-shadow: 0 4px 24px rgb(0 0 0 / 0.3); }
+    h1 i { color: var(--amber); font-style: italic; font-weight: 700; }
+    .sub { font-size: 30px; line-height: 1.45; color: var(--hijau-muda); margin-top: 24px; max-width: 880px; }
+
+    .chips { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .chips span { font-size: 23px; font-weight: 600; padding: 10px 22px; border-radius: 999px; border: 2px solid rgb(255 255 255 / 0.55); }
+
+    /* Footer */
+    .kaki { display: flex; align-items: center; gap: 28px; margin-top: 36px; padding-top: 30px; border-top: 2px solid rgb(255 255 255 / 0.22); }
+    .qr-web { flex: none; width: 150px; background: #fff; padding: 10px; border-radius: 14px; border: 3px solid var(--amber); }
+    .qr-web img { width: 100%; display: block; }
+    .kaki .info { flex: 1; min-width: 0; }
+    .kaki .atas { display: flex; align-items: center; margin-bottom: 16px; }
+    .kaki .scan { font-size: 23px; font-weight: 600; color: #a7f3d0; letter-spacing: 0.5px; }
+    .kaki .pills { display: flex; gap: 14px; }
+    .pill { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 27px; padding: 14px 26px; border-radius: 999px; }
+    .pill svg { width: 30px; height: 30px; }
+    .pill.wa { background: var(--amber); color: var(--hijau-tua); }
+    .pill.wa svg { fill: var(--hijau-tua); }
+    .pill.web { background: var(--hijau); color: #fff; border: 2px solid rgb(255 255 255 / 0.35); }
+    .pill.web svg { fill: var(--amber); }
+    .kaki .ig { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 600; }
+    .kaki .ig svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* CTA dengan QR (poster 4) */
+    .cta { display: flex; gap: 30px; align-items: center; margin-top: 34px; background: rgb(6 78 59 / 0.92); border: 3px solid var(--amber); border-radius: 26px; padding: 24px 28px; }
+    .cta .qrs { flex: none; display: flex; gap: 16px; }
+    .cta figure { text-align: center; }
+    .cta figcaption { font-size: 19px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); margin-top: 8px; }
+    .cta .qr { width: 180px; background: #fff; padding: 12px; border-radius: 14px; }
+    .cta .qr img { width: 100%; display: block; }
+    .cta b { display: block; font-size: 36px; line-height: 1.15; }
+    .cta .nomor { color: var(--amber); font-weight: 700; font-size: 46px; margin-top: 6px; }
+    .cta small { display: block; font-size: 22px; color: #a7f3d0; margin-top: 6px; }
+
+    /* Penyesuaian posisi foto */
+    .p1 .bg { object-position: center 40%; }
+    .p2 .bg { object-position: center 20%; }
+    .p3 .bg { object-position: center 30%; }
+    .p4 .bg { object-position: center 25%; }
+    /* foto 5 punya watermark teks di kiri atas: perbesar dari bawah agar terpotong keluar */
+    .p5 .bg { transform: scale(1.15); transform-origin: right bottom; }
+    .p5 .shade { background:
+            linear-gradient(180deg, rgb(2 44 34 / 0.72) 0%, rgb(2 44 34 / 0) 18%, rgb(2 44 34 / 0) 70%, rgb(2 44 34 / 0.85) 86%, rgb(2 44 34 / 0.97) 100%),
+            radial-gradient(ellipse 80% 45% at 0% 76%, rgb(2 44 34 / 0.85) 0%, rgb(2 44 34 / 0.5) 55%, rgb(2 44 34 / 0) 100%); }
+    .p5 .sub { max-width: 640px; }
+    .p6 .shade { background: linear-gradient(180deg,
+            rgb(2 44 34 / 0.72) 0%, rgb(2 44 34 / 0.2) 16%, rgb(2 44 34 / 0) 34%,
+            rgb(2 44 34 / 0.45) 50%, rgb(2 44 34 / 0.85) 66%, rgb(2 44 34 / 0.97) 82%, rgb(2 44 34 / 0.99) 100%); }
+    .p6 h1 { font-size: 92px; }
+    .p6 .sub { max-width: 700px; }
+    .p4 .shade, .p8 .shade { background: linear-gradient(180deg,
+            rgb(2 44 34 / 0.72) 0%, rgb(2 44 34 / 0.2) 16%, rgb(2 44 34 / 0) 28%,
+            rgb(2 44 34 / 0.35) 44%, rgb(2 44 34 / 0.85) 60%, rgb(2 44 34 / 0.97) 76%, rgb(2 44 34 / 0.99) 100%); }
+
+    /* ---------- STORY 9:16 (1080 x 1920) ---------- */
+    /* zona aman IG story: atas ~230px, bawah ~270px */
+    body.story .poster { height: 1920px; padding: 230px 72px 270px; }
+    body.story h1 { font-size: 108px; }
+    body.story .sub { font-size: 30px; }
+    body.story .eyebrow { font-size: 26px; }
+    body.story .p6 h1 { font-size: 92px; }
+    body.story .p5 .bg { object-position: right center; }
+    body.story .p5 { padding-bottom: 200px; }
+    body.story .p5 .sub { max-width: 600px; }
+    body.story .p6 .bg { object-position: 80% center; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="i-web" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zm1.7-5.6a16.5 16.5 0 000-4h3.4a8 8 0 010 4h-3.4z"/></symbol>
+    <symbol id="i-lok" viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 7 11.5 7.3 11.8.4.3 1 .3 1.4 0C13 21.5 20 15.4 20 10c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm5.5-3a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/></symbol>
+</svg>
+
+<!-- 1. SUNSET + DRONE -->
+<section class="poster p1">
+    <img class="bg" src="../../assets/foto-drone-sunset.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Danau Sentani, Papua</em></div>
+    <div class="isi">
+        <p class="eyebrow">Golden Hour</p>
+        <h1>Tangkap <i>Sunset</i><br>dari Puncak Bukit</h1>
+        <p class="sub">Langit jingga di atas Danau Sentani, pulau-pulau kecil, dan perbukitan Waibu &mdash; semua terlihat dari puncak Yotoro.</p>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. DIRIKAN TENDA -->
+<section class="poster p2">
+    <img class="bg" src="../../assets/foto-dirikan-tenda.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Kwadeware, Waibu</em></div>
+    <div class="isi">
+        <p class="eyebrow">Paket Bermalam</p>
+        <h1>Camping di Atas<br><i>Danau Sentani</i></h1>
+        <p class="sub">Dirikan tenda di savana, nikmati malam berbintang, lalu bangun disambut sunrise dan Gunung Cycloop.</p>
+        <div class="chips"><span>Tenda tersedia</span><span>Pemandu lokal</span><span>Perahu PP</span></div>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. DERMAGA & PERAHU -->
+<section class="poster p3">
+    <img class="bg" src="../../assets/foto-dermaga-perahu.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Dermaga Patouw</em></div>
+    <div class="isi">
+        <p class="eyebrow">Trekking &bull; Tour</p>
+        <h1>Petualangan<br>Dimulai dari <i>Dermaga</i></h1>
+        <p class="sub">Menyeberang dengan perahu motor melintasi Danau Sentani, lalu mendaki bukit bersama pemuda Kampung Kwadeware.</p>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. SANTAI DI BUKIT + CTA -->
+<section class="poster p4">
+    <img class="bg" src="../../assets/foto-santai-bukit.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Danau Sentani, Papua</em></div>
+    <div class="isi">
+        <p class="eyebrow">Weekend Plan</p>
+        <h1>Rehat Sejenak,<br><i>Healing</i> di Yotoro</h1>
+        <div class="cta">
+            <div class="qrs">
+                <figure><div class="qr"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div><figcaption>Website</figcaption></figure>
+            </div>
+            <div>
+                <b>Pesan sekarang<br>via WhatsApp</b>
+                <div class="nomor">0813-4429-6053</div>
+                <small>Scan QR untuk info &amp; harga paket di yotorohills.id</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. SENJA + PERAHU DAYUNG -->
+<section class="poster p5">
+    <img class="bg" src="../../assets/foto-senja-perahu-dayung.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Waibu, Danau Sentani</em></div>
+    <div class="isi">
+        <p class="eyebrow">Senja di Sentani</p>
+        <h1>Senja yang <i>Tenang</i><br>di Danau Sentani</h1>
+        <p class="sub">Perahu kayu melintas pelan di bawah langit jingga &mdash; momen sederhana yang hanya bisa kamu rasakan di Waibu.</p>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. SUNSET TEPI DANAU -->
+<section class="poster p6">
+    <img class="bg" src="../../assets/foto-sunset-tepi-danau.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Danau Sentani, Papua</em></div>
+    <div class="isi">
+        <p class="eyebrow">Tour Waibu</p>
+        <h1>Langit <i>Jingga</i>,<br>Danau Bercermin</h1>
+        <p class="sub">Keliling danau dan pulau-pulau Waibu, tutup hari dengan sunset yang memantul di air.</p>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. DERMAGA KAYU SIANG HARI -->
+<section class="poster p7">
+    <img class="bg" src="../../assets/foto-dermaga-kayu.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Kwadeware, Waibu</em></div>
+    <div class="isi">
+        <p class="eyebrow">Hari Cerah</p>
+        <h1>Biru Langit,<br><i>Biru Danau</i></h1>
+        <p class="sub">Udara segar, air jernih, dan perbukitan hijau &mdash; Danau Sentani siap menyambut petualanganmu hari ini.</p>
+        <div class="kaki">
+            <div class="qr-web"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div>
+            <div class="info">
+                <div class="atas"><span class="scan">Scan QR &middot; info &amp; harga paket</span><span class="ig"><svg><use href="#i-ig"/></svg>@yotorohills</span></div>
+                <div class="pills">
+                    <span class="pill wa"><svg><use href="#i-wa"/></svg>0813-4429-6053</span>
+                    <span class="pill web"><svg><use href="#i-web"/></svg>yotorohills.id</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. PERAHU TEPI DANAU + CTA -->
+<section class="poster p8">
+    <img class="bg" src="../../assets/foto-perahu-tepi-danau.png" alt="">
+    <div class="shade"></div>
+    <div class="brand"><img src="../../assets/logo-flat.jpg" alt=""><span>YOTORO HILLS</span><em class="lok"><svg><use href="#i-lok"/></svg>Danau Sentani, Papua</em></div>
+    <div class="isi">
+        <p class="eyebrow">Siap Berangkat?</p>
+        <h1>Perahu Sudah<br><i>Menunggu</i></h1>
+        <div class="cta">
+            <div class="qrs">
+                <figure><div class="qr"><img src="../../assets/qr-website.svg" alt="QR yotorohills.id"></div><figcaption>Website</figcaption></figure>
+            </div>
+            <div>
+                <b>Booking trip<br>via WhatsApp</b>
+                <div class="nomor">0813-4429-6053</div>
+                <small>Scan QR untuk info &amp; harga paket di yotorohills.id</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // #poster-3 -> feed 4:5 ; #story-3 -> story 9:16 ; #story -> pratinjau semua story
+    (function () {
+        var h = location.hash;
+        var m = h.match(/^#(poster|story)-(\d+)$/);
+        if (h.indexOf('#story') === 0) document.body.classList.add('story');
+        if (m) {
+            document.body.classList.add('single');
+            var p = document.querySelectorAll('.poster')[Number(m[2]) - 1];
+            if (p) p.classList.add('aktif');
+        }
+    })();
+</script>
+</body>
+</html>

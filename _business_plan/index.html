@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Business Model Canvas &mdash; Yotoro Hills</title>
+    <link rel="icon" type="image/png" href="../images/logo-yotoro-hills-128.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --emerald-950: #022c22;
+            --emerald-900: #064e3b;
+            --emerald-800: #065f46;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-100: #fef3c7;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #1f2937;
+            --soft-line: #e5e7eb;
+        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--ink);
+            background: #f8faf9;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+        h1, h2, h3 { line-height: 1.2; margin: 0; }
+        .serif { font-family: 'Playfair Display', Georgia, serif; }
+        .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* ---------- Header ---------- */
+        header.hero {
+            background: var(--emerald-900);
+            color: #fff;
+            padding: 40px 0 36px;
+        }
+        .hero .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+        .hero .brand img { width: 52px; height: 52px; border-radius: 50%; background: #fff; }
+        .hero .brand span { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--emerald-100); }
+        .hero h1 { font-size: clamp(28px, 4vw, 44px); display: flex; align-items: center; gap: 16px; }
+        .hero h1::before { content: ""; width: 6px; align-self: stretch; background: var(--amber-500); }
+        .hero p.lead { max-width: 780px; color: var(--emerald-100); margin: 16px 0 0; font-size: 16px; }
+        .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 13px; color: var(--emerald-100); }
+        .meta b { color: var(--amber-400); font-weight: 600; }
+
+        section { padding: 48px 0; }
+        section h2 { font-size: 26px; color: var(--emerald-900); margin-bottom: 6px; }
+        section .sub { color: var(--muted); margin: 0 0 24px; }
+
+        /* ---------- Canvas ---------- */
+        .canvas {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-areas:
+                "kp kp ka ka vp vp cr cr cs cs"
+                "kp kp kr kr vp vp ch ch cs cs"
+                "co co co co co rs rs rs rs rs";
+            border: 2px solid var(--line);
+            background: #fff;
+        }
+        .block { padding: 16px 16px 18px; border: 1px solid var(--line); min-width: 0; }
+        .block h3 {
+            display: flex; align-items: flex-start; gap: 8px;
+            font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+            color: var(--emerald-950);
+        }
+        .block h3 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber-500); margin-top: 3px; flex: none; }
+        .block h3 .num {
+            margin-left: auto; flex: none;
+            width: 26px; height: 26px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--emerald-900); color: #fff; font-size: 12px;
+        }
+        .block .q { font-size: 12px; color: var(--muted); font-style: italic; margin: 6px 0 10px; }
+        .block ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+        .block li { margin: 0 0 6px; }
+        .block li b { color: var(--emerald-900); }
+        .tag {
+            display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .04em;
+            padding: 1px 6px; border-radius: 3px; vertical-align: 1px;
+            background: var(--amber-100); color: #92400e;
+        }
+        .kp { grid-area: kp; } .ka { grid-area: ka; } .kr { grid-area: kr; }
+        .vp { grid-area: vp; background: var(--emerald-50); }
+        .cr { grid-area: cr; } .ch { grid-area: ch; } .cs { grid-area: cs; }
+        .co { grid-area: co; } .rs { grid-area: rs; }
+        .co ul, .rs ul { columns: 2; column-gap: 28px; }
+        .co li, .rs li { break-inside: avoid; }
+
+        /* ---------- Tables ---------- */
+        .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--soft-line); }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 720px; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--soft-line); }
+        thead th { background: var(--emerald-900); color: #fff; font-weight: 600; font-size: 13px; }
+        tbody th { font-weight: 600; color: var(--emerald-900); }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        td small { color: var(--muted); display: block; font-size: 12px; }
+        tr.hl td, tr.hl th { background: var(--amber-100); }
+
+        /* ---------- Analisa ---------- */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .card { background: #fff; border: 1px solid var(--soft-line); padding: 20px 22px; }
+        .card h3 { font-size: 15px; color: var(--emerald-900); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .05em; }
+        .card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+        .card li { margin-bottom: 6px; }
+        .card.s { border-top: 4px solid #059669; }
+        .card.w { border-top: 4px solid #dc2626; }
+        .card.o { border-top: 4px solid var(--amber-500); }
+        .card.t { border-top: 4px solid #6b7280; }
+
+        .insight { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat { background: var(--emerald-900); color: #fff; padding: 20px 22px; }
+        .stat .v { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; color: var(--amber-400); }
+        .stat .l { font-size: 13px; color: var(--emerald-100); margin-top: 4px; }
+
+        ol.reco { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+        ol.reco li {
+            counter-increment: r; position: relative; background: #fff; border: 1px solid var(--soft-line);
+            padding: 16px 20px 16px 64px; font-size: 14.5px;
+        }
+        ol.reco li::before {
+            content: counter(r); position: absolute; left: 18px; top: 16px;
+            width: 30px; height: 30px; border-radius: 50%; background: var(--amber-500); color: var(--emerald-950);
+            font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+        ol.reco li b { color: var(--emerald-900); }
+        ol.reco .pri { float: right; margin-left: 10px; }
+
+        .note { font-size: 13px; color: var(--muted); background: #fff; border-left: 4px solid var(--amber-500); padding: 14px 18px; }
+        .note a { color: var(--emerald-800); }
+
+        footer { background: var(--emerald-950); color: var(--emerald-100); font-size: 13px; padding: 24px 0; margin-top: 24px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .canvas {
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "cs vp" "ch cr" "rs rs" "kr ka" "kp kp" "co co";
+            }
+            .grid-4 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .wrap { padding: 0 16px; }
+            .canvas { grid-template-columns: 1fr; grid-template-areas: "cs" "vp" "ch" "cr" "rs" "kr" "ka" "kp" "co"; }
+            .co ul, .rs ul { columns: 1; }
+            .grid-2, .grid-4, .insight { grid-template-columns: 1fr; }
+        }
+
+        /* ---------- Print (A4 landscape) ---------- */
+        @page { size: A4 landscape; margin: 10mm; }
+        @media print {
+            body { background: #fff; font-size: 11px; }
+            header.hero { padding: 12px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .hero p.lead, .hero .brand { display: none; }
+            section { padding: 16px 0; }
+            #canvas { break-after: page; }
+            .block { padding: 8px 10px; }
+            .block ul { font-size: 9.5px; }
+            .block .q { display: none; }
+            .stat, thead th, .vp, .tag, ol.reco li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .card, ol.reco li, tr { break-inside: avoid; }
+            footer { display: none; }
+
+            /* Kanvas tetap tata letak desktop & muat 1 halaman */
+            .wrap { max-width: none; padding: 0; }
+            header.hero .wrap { padding: 0 14px; }
+            .hero h1 { font-size: 26px; }
+            .meta { margin-top: 6px; font-size: 10px; }
+            #canvas { padding-top: 8px; }
+            #canvas h2, #canvas .sub { display: none; }
+            .canvas {
+                grid-template-columns: repeat(10, 1fr);
+                grid-template-areas:
+                    "kp kp ka ka vp vp cr cr cs cs"
+                    "kp kp kr kr vp vp ch ch cs cs"
+                    "co co co co co rs rs rs rs rs";
+            }
+            .block h3 { font-size: 10px; }
+            .block h3 .num { width: 20px; height: 20px; font-size: 10px; }
+            .block ul { line-height: 1.38; padding-left: 14px; }
+            .block li { margin-bottom: 2px; }
+            .block h3 { margin-bottom: 6px; }
+            .tag { font-size: 8px; }
+            .co ul, .rs ul { columns: 3; column-gap: 18px; }
+
+            /* Halaman: 1 kanvas · 2 harga + SWOT · 3 rekomendasi */
+            #harga { padding-bottom: 4px; border: 0 !important; }
+            #harga .insight { margin-top: 12px !important; }
+            #harga th, #harga td { padding: 4px 12px; font-size: 11px; line-height: 1.25; }
+            #harga td small { font-size: 9.5px; }
+            #swot .card { padding: 10px 14px; }
+            #swot .card h3 { font-size: 12px; margin-bottom: 6px; }
+            #swot .card ul { font-size: 10.5px; line-height: 1.35; }
+            #swot .card li { margin-bottom: 3px; }
+            section h2, section .sub { break-after: avoid; }
+            .stat { padding: 12px 16px; }
+            .stat .v { font-size: 22px; }
+            .stat .l { font-size: 10.5px; }
+            #swot { padding-top: 12px; break-after: page; }
+            .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+            .insight { grid-template-columns: repeat(3, 1fr); }
+            .card { padding: 14px 16px; }
+            .card ul { font-size: 11.5px; }
+            section h2 { font-size: 20px; }
+            section .sub { margin-bottom: 12px; }
+            ol.reco { gap: 6px; }
+            ol.reco li { padding: 8px 14px 8px 50px; font-size: 11px; }
+            ol.reco li::before { width: 22px; height: 22px; font-size: 11px; top: 8px; left: 14px; }
+            #catatan { padding-top: 8px; }
+            .note { font-size: 10px; padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="wrap">
+        <div class="brand">
+            <img src="../images/logo-yotoro-hills-128.png" alt="Logo Yotoro Hills" width="52" height="52">
+            <span>Yotoro Hills Adventures &amp; Outdoors</span>
+        </div>
+        <h1 class="serif">Business Model Canvas</h1>
+        <p class="lead">Analisa model bisnis Yotoro Hills &mdash; wisata camping, trekking, dan tour perahu di Bukit Yotoro dengan panorama Danau Sentani, Kampung Adat Kwadeware, Distrik Waibu, Kabupaten Jayapura, Papua.</p>
+        <div class="meta">
+            <div>Disusun: <b>Desember 2026</b></div>
+            <div>Pengelola: <b>POKDARWIS Kampung Adat Kwadeware</b></div>
+            <div>Legalitas: <b>SK Disbudpar Kab. Jayapura No. 556/303/IX/2025</b></div>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== CANVAS ===================== -->
+<section id="canvas">
+    <div class="wrap">
+        <h2 class="serif">Kanvas</h2>
+        <p class="sub">Angka di tiap blok menunjukkan urutan analisa: dimulai dari pelanggan (1) dan nilai yang ditawarkan (2), lalu ke sisi operasional, dan ditutup dengan struktur biaya (9).</p>
+
+        <div class="canvas">
+
+            <!-- 8. Key Partners -->
+            <div class="block kp">
+                <h3><span class="dot"></span>Key Partners<span class="num">8</span></h3>
+                <p class="q">Siapa yang membantu kami menjalankan bisnis?</p>
+                <ul>
+                    <li><b>Masyarakat &amp; tokoh adat Kampung Kwadeware</b> &mdash; pemilik hak ulayat lokasi Bukit Yotoro.</li>
+                    <li><b>POKDARWIS Kwadeware</b> &amp; <b>Disbudpar Kab. Jayapura</b> &mdash; legalitas, pembinaan, promosi daerah.</li>
+                    <li><b>Pemilik / motoris perahu</b> &amp; pengelola <b>Dermaga Patouw</b> &mdash; penyeberangan &amp; parkir.</li>
+                    <li><b>Universitas Cenderawasih</b> (program Kwadeware Tourism).</li>
+                    <li><b>Media &amp; platform</b>: Jubi, Tribun Papua, Sentani Airport, Traveloka Explore.</li>
+                    <li><b>Nokensoft</b> &mdash; website &amp; teknologi digital.</li>
+                    <li><b>Donatur</b> pembangunan glamping.</li>
+                    <li>UMKM kuliner lokal, fotografer &amp; konten kreator.</li>
+                    <li><span class="tag">POTENSI</span> Hotel &amp; agen perjalanan di Sentani / Jayapura, bandara, gereja &amp; sekolah sebagai mitra rombongan.</li>
+                </ul>
+            </div>
+
+            <!-- 7. Key Activities -->
+            <div class="block ka">
+                <h3><span class="dot"></span>Key Activities<span class="num">7</span></h3>
+                <p class="q">Apa yang harus kami lakukan sehari-hari?</p>
+                <ul>
+                    <li><b>Operasional trip</b>: penyeberangan perahu, pemanduan trekking, camping, tour Waibu.</li>
+                    <li><b>Reservasi &amp; penjadwalan</b> slot via WhatsApp.</li>
+                    <li><b>Pemasaran digital</b>: konten Instagram, website, ulasan Google.</li>
+                    <li><b>Kebersihan &amp; konservasi</b> area (aturan sampah, api unggun, satwa &amp; flora).</li>
+                    <li><b>Pembangunan glamping</b> &amp; penggalangan donasi.</li>
+                    <li>Pelatihan pemandu &amp; standar keselamatan.</li>
+                    <li>Koordinasi dengan adat &amp; warga kampung.</li>
+                </ul>
+            </div>
+
+            <!-- 6. Key Resources -->
+            <div class="block kr">
+                <h3><span class="dot"></span>Key Resources<span class="num">6</span></h3>
+                <p class="q">Aset apa yang kami butuhkan?</p>
+                <ul>
+                    <li><b>Lokasi</b>: savana Bukit Yotoro &plusmn;300 m di atas Danau Sentani, view Gunung Cycloop.</li>
+                    <li><b>Armada perahu motor</b>.</li>
+                    <li><b>SDM</b>: pemandu pemuda lokal, motoris, admin.</li>
+                    <li><b>Perlengkapan camping</b>: tenda, alat tidur, area api unggun.</li>
+                    <li><b>Legalitas</b> POKDARWIS &amp; SK Disbudpar.</li>
+                    <li><b>Aset digital &amp; brand</b>: yotorohills.id, @yotorohills, ulasan, liputan media.</li>
+                </ul>
+            </div>
+
+            <!-- 2. Value Propositions -->
+            <div class="block vp">
+                <h3><span class="dot"></span>Value Propositions<span class="num">2</span></h3>
+                <p class="q">Mengapa pelanggan memilih Yotoro Hills?</p>
+                <ul>
+                    <li><b>Panorama 360&deg;</b> Danau Sentani &amp; Gunung Cycloop, momen <b>sunrise &amp; sunset</b> dari puncak savana.</li>
+                    <li><b>Akses lewat danau</b> dengan perahu motor &mdash; tenang, terasa seperti &ldquo;pulau pribadi&rdquo;.</li>
+                    <li><b>Paket all-in</b>: perahu PP, pemandu, tenda &amp; parkir sudah termasuk &mdash; tinggal datang.</li>
+                    <li><b>Dipandu pemuda lokal</b> Kampung Adat Kwadeware: pengalaman budaya yang autentik.</li>
+                    <li><b>Makin ramai makin hemat</b>: harga per orang turun hingga Rp 90.000 untuk rombongan.</li>
+                    <li><b>Tiga pengalaman</b> dalam satu destinasi: Trekking, Tour Waibu (2&ndash;3 destinasi budaya/pulau), Bermalam.</li>
+                    <li><b>Resmi &amp; aman</b>: dikelola POKDARWIS berizin Disbudpar, dengan aturan keselamatan dan kebersihan yang jelas.</li>
+                    <li><b>Wisata berdampak</b>: pendapatan kembali ke kampung adat.</li>
+                    <li><span class="tag">SEGERA</span> <b>Glamping</b> bell tent premium di puncak bukit.</li>
+                </ul>
+            </div>
+
+            <!-- 4. Customer Relationships -->
+            <div class="block cr">
+                <h3><span class="dot"></span>Customer Relationships<span class="num">4</span></h3>
+                <p class="q">Bagaimana kami menjalin hubungan?</p>
+                <ul>
+                    <li><b>Layanan personal via WhatsApp</b> &mdash; konsultasi, pesan, konfirmasi langsung dengan admin.</li>
+                    <li><b>Pendampingan pemandu</b> sepanjang trip.</li>
+                    <li><b>Harga nego</b> &amp; paket kustom untuk rombongan &gt;15 orang.</li>
+                    <li><b>Komunitas</b>: wajib tag @yotorohills, repost konten pengunjung.</li>
+                    <li>Ulasan Google (QR code) &amp; testimoni.</li>
+                    <li>Donatur dilibatkan dalam pembangunan glamping.</li>
+                </ul>
+            </div>
+
+            <!-- 3. Channels -->
+            <div class="block ch">
+                <h3><span class="dot"></span>Channels<span class="num">3</span></h3>
+                <p class="q">Bagaimana pelanggan menemukan &amp; memesan?</p>
+                <ul>
+                    <li><b>WhatsApp</b> &mdash; kanal pemesanan utama + Saluran WhatsApp.</li>
+                    <li><b>Website yotorohills.id</b> &mdash; paket, galeri, flyer, SEO.</li>
+                    <li><b>Media sosial</b>: Instagram, Facebook, YouTube.</li>
+                    <li><b>Google Maps &amp; Google Review</b>.</li>
+                    <li><b>Liputan media</b> &amp; listing (Traveloka Explore, Sentani Airport).</li>
+                    <li><b>Offline</b>: flyer trifold, getok tular, walk-in di Dermaga Patouw.</li>
+                </ul>
+            </div>
+
+            <!-- 1. Customer Segments -->
+            <div class="block cs">
+                <h3><span class="dot"></span>Customer Segments<span class="num">1</span></h3>
+                <p class="q">Untuk siapa kami menciptakan nilai?</p>
+                <ul>
+                    <li><b>Wisatawan lokal</b> Sentani &amp; Jayapura &mdash; keluarga, pasangan, anak muda (akhir pekan &amp; libur).</li>
+                    <li><b>Traveler solo, fotografer &amp; konten kreator</b> &mdash; paket Mikro / private trip.</li>
+                    <li><b>Komunitas, gereja, sekolah &amp; kampus</b> &mdash; rombongan 10&ndash;15+ orang, retreat, reuni.</li>
+                    <li><b>Perusahaan &amp; instansi</b> &mdash; outing, gathering, team building.</li>
+                    <li><b>Wisatawan domestik luar Papua</b> &mdash; bandara Sentani dekat dengan Danau Sentani.</li>
+                    <li><span class="tag">POTENSI</span> <b>Wisatawan mancanegara</b> minat khusus alam &amp; budaya; segmen <b>premium</b> untuk glamping.</li>
+                </ul>
+            </div>
+
+            <!-- 9. Cost Structure -->
+            <div class="block co">
+                <h3><span class="dot"></span>Cost Structure<span class="num">9</span></h3>
+                <p class="q">Biaya apa yang paling penting?</p>
+                <ul>
+                    <li><b>BBM &amp; perawatan perahu</b> &mdash; biaya variabel terbesar per trip.</li>
+                    <li><b>Honor pemandu &amp; motoris</b>.</li>
+                    <li><b>Perlengkapan camping</b>: pengadaan, perawatan &amp; penggantian.</li>
+                    <li><b>Kontribusi kampung adat</b> / retribusi &amp; kas POKDARWIS.</li>
+                    <li><b>Kebersihan</b> &amp; pengelolaan sampah.</li>
+                    <li><b>Keselamatan</b>: P3K, APAR, pelampung.</li>
+                    <li><b>Pemasaran &amp; digital</b>: domain, hosting, paket data, cetak flyer.</li>
+                    <li><b>Investasi glamping</b> (capex): bell tent, springbed, bedding, landasan kayu besi, upah tukang, mobilisasi material ke puncak &mdash; dibiayai donasi.</li>
+                </ul>
+            </div>
+
+            <!-- 5. Revenue Streams -->
+            <div class="block rs">
+                <h3><span class="dot"></span>Revenue Streams<span class="num">5</span></h3>
+                <p class="q">Dari mana pendapatan datang?</p>
+                <ul>
+                    <li><b>Paket Trekking</b>: Rp 250.000 (Mikro) &ndash; Rp 1.350.000 (15 org); kustom mulai Rp 90.000/org.</li>
+                    <li><b>Paket Tour Waibu</b>: Rp 550.000 &ndash; Rp 2.300.000; kustom mulai Rp 150.000/org.</li>
+                    <li><b>Paket Bermalam</b>: Rp 500.000 &ndash; Rp 3.150.000; kustom mulai Rp 200.000/org.</li>
+                    <li><b>Add-on</b>: paket makan &amp; dokumentasi (rombongan besar).</li>
+                    <li><b>Tiket masuk &amp; penyeberangan</b> pengunjung walk-in (tunai).</li>
+                    <li><b>Donasi</b> &mdash; dana modal pembangunan glamping (bukan pendapatan operasional).</li>
+                    <li><span class="tag">POTENSI</span> Glamping premium, sewa alat camping, kuliner lokal, merchandise.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===================== HARGA ===================== -->
+<section id="harga" style="background:#fff; border-top:1px solid var(--soft-line); border-bottom:1px solid var(--soft-line);">
+    <div class="wrap">
+        <h2 class="serif">Rincian Revenue Streams: Struktur Harga Paket</h2>
+        <p class="sub">Harga dari halaman Paket di yotorohills.id. Per orang = harga paket dibagi kapasitas maksimum.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tingkat</th>
+                        <th>Kapasitas</th>
+                        <th class="num">Trekking</th>
+                        <th class="num">Tour Waibu</th>
+                        <th class="num">Bermalam (1 malam)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Mikro</th><td>1 orang (private)</td>
+                        <td class="num">Rp 250.000<small>Rp 250.000 / org</small></td>
+                        <td class="num">Rp 550.000<small>Rp 550.000 / org</small></td>
+                        <td class="num">Rp 500.000<small>Rp 500.000 / org</small></td>
+                    </tr>
+                    <tr>
+                        <th>Kecil</th><td>Maks. 5 orang</td>
+                        <td class="num">Rp 500.000<small>Rp 100.000 / org</small></td>
+                        <td class="num">Rp 1.000.000<small>Rp 200.000 / org</small></td>
+                        <td class="num">Rp 1.200.000<small>Rp 240.000 / org</small></td>
+                    </tr>
+                    <tr class="hl">
+                        <th>Sedang <span class="tag">REKOMENDASI</span></th><td>Maks. 10 orang</td>
+                        <td class="num">Rp 950.000<small>Rp 95.000 / org</small></td>
+                        <td class="num">Rp 1.700.000<small>Rp 170.000 / org</small></td>
+                        <td class="num">Rp 2.250.000<small>Rp 225.000 / org</small></td>
+                    </tr>
+                    <tr>
+                        <th>Besar</th><td>Maks. 15 orang</td>
+                        <td class="num">Rp 1.350.000<small>Rp 90.000 / org</small></td>
+                        <td class="num">Rp 2.300.000<small>&plusmn; Rp 153.000 / org</small></td>
+                        <td class="num">Rp 3.150.000<small>Rp 210.000 / org</small></td>
+                    </tr>
+                    <tr>
+                        <th>Kustom</th><td>&gt; 15 orang (nego)</td>
+                        <td class="num">mulai Rp 90.000 / org</td>
+                        <td class="num">mulai Rp 150.000 / org</td>
+                        <td class="num">mulai Rp 200.000 / org</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="insight" style="margin-top:24px;">
+            <div class="stat">
+                <div class="v">Rp 3,15 jt</div>
+                <div class="l">Nilai transaksi tertinggi per paket standar (Bermalam Besar, 15 orang). Satu rombongan setara &plusmn;12&times; trekking Mikro.</div>
+            </div>
+            <div class="stat">
+                <div class="v">2,3&ndash;2,4&times;</div>
+                <div class="l">Harga per orang Bermalam dibanding Trekking pada tingkat Kecil&ndash;Besar. Bermalam memberi nilai tertinggi per kursi perahu.</div>
+            </div>
+            <div class="stat">
+                <div class="v">&minus;5%</div>
+                <div class="l">Selisih per orang Trekking Kecil &rarr; Sedang (Rp 100rb &rarr; Rp 95rb). Diskon rombongan sangat tipis, sehingga margin tetap terjaga.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SWOT ===================== -->
+<section id="swot">
+    <div class="wrap">
+        <h2 class="serif">Analisa Posisi (SWOT)</h2>
+        <p class="sub">Ringkasan kekuatan dan risiko yang muncul dari kanvas.</p>
+        <div class="grid-4">
+            <div class="card s">
+                <h3>Strengths</h3>
+                <ul>
+                    <li>Panorama unik &amp; sudah dikenal media (Tribun, Jubi, Traveloka).</li>
+                    <li>Legalitas resmi &amp; dukungan pemerintah daerah.</li>
+                    <li>Dikelola masyarakat adat: autentik, ada nilai sosial.</li>
+                    <li>Struktur harga jelas &amp; bertingkat.</li>
+                    <li>Kehadiran digital lengkap (web, IG, WA, Google).</li>
+                </ul>
+            </div>
+            <div class="card w">
+                <h3>Weaknesses</h3>
+                <ul>
+                    <li>Pemesanan bergantung pada satu nomor WhatsApp / satu admin.</li>
+                    <li>Belum ada sistem DP / pembayaran non-tunai yang terlihat.</li>
+                    <li>Fasilitas dasar terbatas (toilet, air bersih, peneduh).</li>
+                    <li>Ulasan menyebut kotoran sapi di area &mdash; kebersihan perlu dijaga.</li>
+                    <li>Kapasitas perahu &amp; tenda membatasi volume harian.</li>
+                </ul>
+            </div>
+            <div class="card o">
+                <h3>Opportunities</h3>
+                <ul>
+                    <li>Glamping: segmen premium &amp; wisatawan luar daerah.</li>
+                    <li>Pasar B2B: outing kantor, retreat gereja, study tour sekolah.</li>
+                    <li>Bundling dengan Festival Danau Sentani &amp; destinasi Waibu lain.</li>
+                    <li>Add-on kuliner lokal (papeda, ikan danau) &amp; dokumentasi drone.</li>
+                    <li>Kerja sama hotel/bandara untuk wisatawan transit.</li>
+                </ul>
+            </div>
+            <div class="card t">
+                <h3>Threats</h3>
+                <ul>
+                    <li>Cuaca &amp; musim hujan memengaruhi penyeberangan dan camping.</li>
+                    <li>Kompetisi bukit lain di sekitar Sentani (mis. Bukit Teletabis, Tungkuwiri).</li>
+                    <li>Kecelakaan di danau atau di jalur &mdash; risiko reputasi besar.</li>
+                    <li>Potensi konflik pembagian manfaat atau hak ulayat.</li>
+                    <li>Kerusakan lingkungan bila pengunjung melonjak.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== REKOMENDASI ===================== -->
+<section id="rekomendasi" style="background:var(--emerald-50);">
+    <div class="wrap">
+        <h2 class="serif">Rekomendasi Strategis</h2>
+        <p class="sub">Diurutkan dari dampak terbesar terhadap pendapatan dan keberlanjutan.</p>
+        <ol class="reco">
+            <li><span class="tag pri">PRIORITAS TINGGI</span><b>Fokus jual paket rombongan Bermalam ke segmen B2B.</b> Satu rombongan Bermalam Besar (Rp 3,15 jt) setara 12 trip Mikro, dengan biaya perahu &amp; pemandu yang hampir sama. Siapkan proposal PDF untuk kantor, gereja, sekolah, dan kampus, lalu tawarkan jadwal hari kerja.</li>
+            <li><span class="tag pri">PRIORITAS TINGGI</span><b>Terapkan DP dan pembayaran non-tunai (QRIS/transfer).</b> DP 30&ndash;50% mengurangi pembatalan mendadak dan memudahkan perencanaan BBM serta pemandu. Kebijakan refund saat cuaca buruk sebaiknya ditulis jelas di website.</li>
+            <li><span class="tag pri">PRIORITAS TINGGI</span><b>Standar keselamatan yang terlihat.</b> Pelampung untuk setiap penumpang, P3K, dan briefing singkat sebelum berangkat. Tampilkan standar ini di halaman Paket sebagai nilai jual, terutama untuk pelanggan instansi.</li>
+            <li><b>Naikkan nilai transaksi dengan add-on.</b> Paket makan kuliner lokal (kerja sama UMKM kampung), dokumentasi foto/drone, sewa alat camping, dan kayu bakar. Add-on menambah pendapatan per orang tanpa menambah trip perahu.</li>
+            <li><b>Rencanakan glamping sebagai tier premium.</b> Hitung harga per malam dari total biaya pembangunan dan target masa balik modal, lalu buka pre-order untuk donatur dan pelanggan setia. Laporkan progres donasi secara terbuka di halaman Donasi agar kepercayaan tumbuh.</li>
+            <li><b>Kurangi ketergantungan pada satu admin.</b> Gunakan WhatsApp Business (katalog, label, balasan cepat) dan kalender slot bersama agar lebih dari satu orang bisa melayani pemesanan.</li>
+            <li><b>Kemitraan distribusi.</b> Titipkan flyer dan QR code di hotel Sentani, bandara, dan kafe tepi danau dengan komisi per pemesanan. Daftarkan paket di platform tur online.</li>
+            <li><b>Bagi hasil yang tertulis dan transparan</b> antara pengelola, pemandu, motoris, dan kas kampung adat. Ini menjaga dukungan masyarakat yang menjadi sumber daya utama bisnis.</li>
+            <li><b>Ukur kinerja bulanan.</b> Catat jumlah trip per paket, jumlah peserta, pendapatan, biaya BBM, rating Google, dan sumber pelanggan (IG/web/getok tular). Penghitung pengunjung di website sudah tersedia sebagai indikator awal minat.</li>
+        </ol>
+    </div>
+</section>
+
+<section id="catatan" style="padding-top:32px;">
+    <div class="wrap">
+        <div class="note">
+            <b>Catatan sumber &amp; asumsi.</b> Isi kanvas disusun dari konten website yotorohills.id (Paket, Aturan, Donasi, Liputan, Testimoni, Kontak) dan liputan media yang ditautkan di sana. Komponen biaya belum dihitung nominalnya karena data operasional (BBM per trip, honor pemandu, bagi hasil kampung) belum tersedia. Lengkapi data tersebut untuk menyusun proyeksi laba-rugi dan titik impas.
+            Liputan: <a href="https://jubi.id/kabupaten-jayapura/2025/destinasi-bukit-yotoro-jadi-daerah-pengembangan-pariwisata/" target="_blank" rel="noopener">Jubi (2025)</a>,
+            <a href="https://papua.tribunnews.com/2021/07/23/bukit-yotoro-simpan-segudang-panorama-danau-sentani-jayapura" target="_blank" rel="noopener">Tribun Papua (2021)</a>,
+            <a href="https://sentani-airport.co.id/id/wisata/index/bukit-yotoro-1" target="_blank" rel="noopener">Sentani Airport</a>,
+            <a href="https://www.traveloka.com/id-id/explore/destination/menikmati-bukit-di-papua-yang-mempesona-acc/331473" target="_blank" rel="noopener">Traveloka Explore (2025)</a>.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">&copy; 2026 Yotoro Hills Adventures &amp; Outdoors &middot; Dokumen internal perencanaan bisnis</div>
+</footer>
+
+</body>
+</html>
